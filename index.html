@@ -101,16 +101,25 @@ body.vivo #texto,body.vivo #ayuda{display:none}body.vivo .capa{inset:54px 4vw 40
 .visor .marco{height:auto}
 #tres{margin-left:14px}#tres a{color:#a9a39a;text-decoration:none;font-size:12px;font-weight:700;border:1px solid #ffffff22;border-radius:99px;padding:4px 10px;margin-right:5px}#tres a.yo{background:#EA5228;color:#111;border-color:#EA5228}
 #bas{position:fixed;left:18px;bottom:18px;z-index:41;display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:center;text-align:left;font:inherit;color:#fff;background:#1b1b1b;border:1px solid #ffffff2e;border-radius:99px;padding:7px 18px 7px 7px;cursor:pointer;box-shadow:0 12px 36px #000b}#bas span{grid-row:1/3;width:46px;height:46px;border-radius:50%;background:#D97757;display:grid;place-items:center;animation:late 2.4s infinite}#bas span svg{width:26px;height:26px}#bas b{font-size:14px;line-height:1;align-self:end}#bas em{font-style:normal;font-size:12px;color:#a9a39a;line-height:1;align-self:start;margin-top:3px}@keyframes late{0%,100%{box-shadow:0 0 0 0 #D9775788}60%{box-shadow:0 0 0 12px #D9775700}}body.vivo #bas,body.vivo #as{display:none}
-#as{position:fixed;z-index:40;left:16px;bottom:84px;max-height:calc(100vh - 150px);width:min(420px,94vw);background:#161616;border:1px solid #ffffff2a;border-radius:20px;box-shadow:0 30px 80px #000c;padding:16px;display:none;flex-direction:column;gap:10px;overflow:auto}
+#as{position:fixed;z-index:40;left:16px;bottom:84px;height:min(560px,calc(100vh - 150px));width:min(420px,94vw);background:#161616;border:1px solid #ffffff2a;border-radius:20px;box-shadow:0 30px 80px #000c;padding:14px;display:none;flex-direction:column;gap:10px}
 #as.on{display:flex}
-#as .ah{display:flex;justify-content:space-between;align-items:center;font-size:17px}#as .ah i{font-style:normal;font-size:24px;cursor:pointer;color:#aaa;padding:0 6px}
-#as .am{font-size:13px;color:#a9a39a;line-height:1.35;background:#1f1f1f;border-radius:12px;padding:10px 12px}#as .am b{color:#EA5228}
-#ast{min-height:130px;resize:vertical;background:#0d0d0d;color:#fff;border:1px solid #ffffff2a;border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.4}
-#asf{display:flex;flex-wrap:wrap;gap:8px}#asf div{position:relative}#asf img{width:74px;height:74px;object-fit:cover;border-radius:10px;display:block}#asf i{position:absolute;right:-6px;top:-6px;background:#ff2a2a;color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-style:normal;font-size:13px;cursor:pointer}
-#as .ab{display:flex;gap:8px;flex-wrap:wrap}#as .ab button{font:inherit;font-weight:800;font-size:14px;border-radius:99px;padding:10px 16px;cursor:pointer;border:1px solid #ffffff33;background:#262626;color:#fff}
-#as .aq{font-size:13px;font-weight:800;color:#fff}#asc{display:flex;flex-wrap:wrap;gap:6px}#asc button{font:inherit;font-size:13px;font-weight:700;color:#ddd;background:#222;border:1px solid #ffffff2a;border-radius:99px;padding:6px 11px;cursor:pointer}#asc button.on{background:#EA5228;color:#111;border-color:#EA5228}#as .ar{font-size:12px;color:#a9a39a}#ase{color:#ffb4a8}
-#asmic.on{background:#ff2a2a;border-color:#ff2a2a}#asenv{background:#D1FE17!important;color:#111!important;border-color:#D1FE17!important;margin-left:auto}
-#ase{font-size:14px;font-weight:700;min-height:18px}#asl{font-size:13px;color:#a9a39a;display:grid;gap:6px}#asl div{background:#1f1f1f;border-radius:10px;padding:8px 10px}#asl b{color:#fff}
+#as .ah{display:flex;justify-content:space-between;align-items:center;font-size:15px}#as .ah b{display:flex;align-items:center;gap:8px}#as .ah i{font-style:normal;font-size:24px;cursor:pointer;color:#aaa;padding:0 6px}
+#asm{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+.bu{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.38;white-space:pre-wrap;word-wrap:break-word}
+.bu.yo{align-self:flex-end;background:#2a2a2a;border-bottom-right-radius:5px}.bu.ag{align-self:flex-start;background:transparent;padding-left:2px}
+.bu small{color:#a9a39a;font-size:12.5px;display:block;margin-top:5px}.bu img{display:block;max-width:150px;border-radius:10px;margin-top:6px}
+.bu .ver{font:inherit;font-weight:800;font-size:14px;background:#D1FE17;color:#111;border:0;border-radius:99px;padding:9px 16px;cursor:pointer}
+/* carga al estilo Claude: la chispa gira y el texto brilla */
+.chispa{display:inline-block;width:18px;height:18px;flex:none;background:#D97757;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.bu.carga{display:flex;align-items:center;gap:10px}.bu.carga .chispa{animation:gira 1.6s steps(8) infinite,late2 1.6s ease-in-out infinite}
+.bu.carga em{font-style:normal;background:linear-gradient(90deg,#8a847b 0%,#fff 45%,#8a847b 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 1.8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes late2{50%{scale:.78}}@keyframes brillo{from{background-position:120% 0}to{background-position:-80% 0}}
+#asf{display:flex;flex-wrap:wrap;gap:8px}#asf div{position:relative}#asf img{width:60px;height:60px;object-fit:cover;border-radius:10px;display:block}#asf i{position:absolute;right:-6px;top:-6px;background:#ff2a2a;color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-style:normal;font-size:13px;cursor:pointer}
+#as .ae{display:flex;align-items:flex-end;gap:6px;background:#0d0d0d;border:1px solid #ffffff2a;border-radius:18px;padding:6px}
+#as.oye .ae{border-color:#ff2a2a;box-shadow:0 0 0 3px #ff2a2a44}#as.ocupado .ae{opacity:.5;pointer-events:none}
+#ast{flex:1;resize:none;background:transparent;color:#fff;border:0;outline:0;padding:8px 6px;font:inherit;font-size:15px;line-height:1.35;max-height:140px}
+#as .ae button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#262626;color:#fff;display:grid;place-items:center;cursor:pointer}#as .ae button svg{width:18px;height:18px}#asenv{background:#D97757!important}
+#as .ar{font-size:11.5px;color:#8a847b;text-align:center}#as .ar b{color:#cfc9bf}
 #preg{position:fixed;left:50%;top:64px;transform:translate(-50%,-140%);z-index:20;background:#ff2a2a;color:#fff;border-radius:18px;padding:12px 24px;display:flex;gap:14px;align-items:center;font-size:clamp(14px,1.35vw,20px);line-height:1.25;font-weight:700;max-width:min(760px,80vw);transition:transform .5s cubic-bezier(.2,1.3,.4,1),opacity .3s;box-shadow:0 14px 40px #000a;opacity:0;pointer-events:none}
 #preg.v{transform:translate(-50%,0);opacity:1}#preg b{font-size:.6em;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#ff2a2a;border-radius:99px;padding:5px 12px;white-space:nowrap}
 </style>
@@ -123,14 +132,11 @@ body.vivo #texto,body.vivo #ayuda{display:none}body.vivo .capa{inset:54px 4vw 40
 <div id="ayuda">Desliza o usa → ← · V = seguir mi voz · P = teleprompter · S = subtítulos · T = cronómetro · F = pantalla completa</div>
 <div id="tp"><div class="asa"><span>⠿ TELEPROMPTER · arrástrame</span><b id="tpx" title="Cerrar">×</b></div><iframe id="tpf" data-src="teleprompter.html?emb=11"></iframe></div>
 <button id="bas" title="Agente: pide un cambio en esta parte, escrito, hablado o con fotos"><span></span><b>Agente</b><em>Pedir un cambio</em></button>
-<div id="as"><div class="ah"><b>Asistente de cambios</b><i id="asx" title="Cerrar">×</i></div>
-<div class="am">Cambio para: <b id="asq"></b><br><span id="asd"></span></div>
-<div class="aq">1 · ¿Qué quieres cambiar de esta diapositiva?</div><div id="asc"><button>El texto del guion</button><button>Un ícono o tarjeta</button><button>Una imagen o captura</button><button>El orden</button><button>Quitar algo</button><button>Un dato o cifra</button></div>
-<div class="aq">2 · Explícalo (escrito o hablado)</div><textarea id="ast" maxlength="1500" placeholder="Ejemplo: «en esta parte cambia el ícono por el de mi tienda y pon esta captura»"></textarea>
-<div class="ar">Este agente solo recibe cambios de las diapositivas de la masterclass.</div>
+<div id="as"><div class="ah"><b><span class="chispa"></span> Agente de la presentación</b><i id="asx" title="Cerrar">×</i></div>
+<div id="asm"></div>
 <div id="asf"></div>
-<div class="ab"><button id="asmic">Hablar</button><button id="asfoto">Adjuntar fotos</button><input type="file" id="asin" accept="image/*" multiple hidden><button id="asenv">Enviar a Deibys</button></div>
-<div id="ase"></div><div id="asl"></div></div>
+<div class="ae"><button id="asfoto" title="Adjuntar fotos"></button><input type="file" id="asin" accept="image/*" multiple hidden><textarea id="ast" rows="1" maxlength="1500" placeholder="Escribe el cambio, o mantén espacio para hablar"></textarea><button id="asenv" title="Enviar (Enter)"></button></div>
+<div class="ar">Solo cambios de las diapositivas · mantén <b>espacio</b> para hablar</div></div>
 <div id="largo"></div>
 <script src="iconos.js?v=19"></script>
 <script>
@@ -249,53 +255,80 @@ async function privado(){
   w.addEventListener('pagehide',()=>{priv=null;tpf=viejo;document.body.classList.remove('contp','vivo');actual=-1;pintar();document.getElementById('bpr').textContent='Privado (en vivo)'});
 }
 document.getElementById('bpr').onclick=privado;
-/* ---- asistente de cambios: escribir, hablar o adjuntar fotos, y enviarlo a Deibys ---- */
-const as=document.getElementById('as'),ast=document.getElementById('ast'),ase=document.getElementById('ase');let asFotos=[],asVoz=null;
+/* ---- agente de la presentación: chat para pedir cambios de las diapositivas (escrito, hablado o con fotos) ---- */
+const as=document.getElementById('as'),asm=document.getElementById('asm'),ast=document.getElementById('ast');
+let asFotos=[],asVoz=null,asOcupado=false,asPend=null,asPideCodigo=false;const ASK='asChat_'+P;
+document.getElementById('bas').firstChild.innerHTML=ico('bot');document.getElementById('asfoto').innerHTML=ico('camera');document.getElementById('asenv').innerHTML=ico('send');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function asBurbuja(q,html){const d=document.createElement('div');d.className='bu '+q;d.innerHTML=html;asm.appendChild(d);asm.scrollTop=asm.scrollHeight;return d}
+function asDice(q,t,guardar=true){asBurbuja(q,esc(t));if(guardar){let h=[];try{h=JSON.parse(localStorage[ASK]||'[]')}catch(e){}h.push({q,t});localStorage[ASK]=JSON.stringify(h.slice(-30))}}
 function asDonde(){const i=Math.max(0,actual);return {frase:i,mapa:(mapaAct||MAPAS[0]).k,texto:PASOS[i].t}}
-function verAS(){const on=as.classList.toggle('on');if(on){const d=asDonde();document.getElementById('asq').textContent=QUIEN.nombre;document.getElementById('asd').textContent='«'+d.mapa+'» · frase '+(d.frase+1)+': '+d.texto;asLista();ast.focus()}else if(asVoz)asHablar()}
-document.getElementById('bas').firstChild.innerHTML=ico('bot');document.getElementById('bas').onclick=verAS;document.getElementById('asx').onclick=verAS;
-function asHablar(){const b=document.getElementById('asmic');
-  if(asVoz){const v=asVoz;asVoz=null;v.onend=null;v.stop();b.classList.remove('on');b.textContent='Hablar';return}
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){ase.textContent='El micrófono solo funciona en Google Chrome.';return}
-  if(voz)seguirVoz();
-  const r=new SR();r.lang='es-CO';r.continuous=true;r.interimResults=true;const base=ast.value?ast.value.trim()+' ':'';let fijo='';
-  r.onresult=ev=>{let prov='';for(let n=ev.resultIndex;n<ev.results.length;n++){const t=ev.results[n][0].transcript;if(ev.results[n].isFinal)fijo+=t+' ';else prov+=t}ast.value=base+fijo+prov};
-  r.onend=()=>{if(asVoz===r){try{r.start()}catch(e){}}};
-  r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='audio-capture'){asVoz=null;b.classList.remove('on');b.textContent='Hablar';ase.textContent='Permite el micrófono: clic en el candado junto a la dirección.'}};
-  asVoz=r;r.start();b.classList.add('on');b.textContent='Escuchando… (clic para parar)';ase.textContent='';
-}
-document.getElementById('asmic').onclick=asHablar;
+function verAS(){const on=as.classList.toggle('on');if(!on){if(asVoz)asCalla();return}
+  if(!asm.children.length){let h=[];try{h=JSON.parse(localStorage[ASK]||'[]')}catch(e){}h.forEach(x=>asBurbuja(x.q,esc(x.t)));
+    const d=asDonde();asBurbuja('ag',`Hola, ${esc(QUIEN.corto)}. Dime qué quieres cambiar de tus diapositivas.<br><small>Estás en «${esc(d.mapa)}» · frase ${d.frase+1}. Escribe, mantén <b>espacio</b> para hablar o adjunta fotos.</small>`)}
+  asm.scrollTop=asm.scrollHeight}
+document.getElementById('bas').onclick=verAS;document.getElementById('asx').onclick=verAS;
+/* voz: mantener espacio */
+function asHabla(){if(asVoz||asOcupado)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){asBurbuja('ag','El micrófono solo funciona en Google Chrome.');return}
+  if(voz)seguirVoz();const r=new SR();r.lang='es-CO';r.continuous=true;r.interimResults=true;const base=ast.value.trim()?ast.value.trim()+' ':'';let fijo='';
+  r.onresult=ev=>{let prov='';for(let n=ev.resultIndex;n<ev.results.length;n++){const t=ev.results[n][0].transcript;if(ev.results[n].isFinal)fijo+=t+' ';else prov+=t}ast.value=base+fijo+prov;asAlto()};
+  r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='audio-capture'){asCalla();asBurbuja('ag','Permite el micrófono: clic en el candado junto a la dirección.')}};
+  r.onend=()=>{if(asVoz===r)asCalla()};asVoz=r;try{r.start()}catch(e){}as.classList.add('oye');ast.placeholder='Te escucho… suelta para terminar'}
+function asCalla(){const v=asVoz;asVoz=null;if(v){v.onend=null;try{v.stop()}catch(e){}}as.classList.remove('oye');ast.placeholder='Escribe el cambio, o mantén espacio para hablar';ast.focus()}
+function asAlto(){ast.style.height='auto';ast.style.height=Math.min(140,ast.scrollHeight)+'px'}
+ast.addEventListener('input',asAlto);
+addEventListener('keydown',ev=>{if(!as.classList.contains('on'))return;
+  if(ev.code==='Space'){const enTexto=ev.target===ast;
+    if(asVoz){ev.preventDefault();ev.stopImmediatePropagation();return}
+    if(!enTexto||ev.repeat||!ast.value.trim()){ev.preventDefault();ev.stopImmediatePropagation();if(ev.repeat||!enTexto){ast.value=ast.value.replace(/\s+$/,'');asHabla()}return}}
+  if(ev.key==='Enter'&&!ev.shiftKey&&ev.target===ast){ev.preventDefault();asEnviar()}
+  if(ev.target!==ast&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','PageDown','PageUp'].includes(ev.key))return;
+},true);
+addEventListener('keyup',ev=>{if(ev.code==='Space'&&asVoz){ev.preventDefault();asCalla()}},true);
+/* fotos */
 function asPinta(){const c=document.getElementById('asf');c.innerHTML='';asFotos.forEach((f,k)=>{const d=document.createElement('div');d.innerHTML=`<img src="${f.url}" alt=""><i>×</i>`;d.lastChild.onclick=()=>{asFotos.splice(k,1);asPinta()};c.appendChild(d)})}
-async function asAchica(file){const im=await createImageBitmap(file),m=1600,e=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*e);cv.height=Math.round(im.height*e);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return {blob,url:URL.createObjectURL(blob)}}
+async function asAchica(file){const im=await createImageBitmap(file),m=1280,e=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*e);cv.height=Math.round(im.height*e);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  const url=cv.toDataURL('image/jpeg',.8);return {url}}
 document.getElementById('asfoto').onclick=()=>document.getElementById('asin').click();
-document.getElementById('asin').onchange=async ev=>{for(const f of [...ev.target.files].slice(0,8-asFotos.length)){try{asFotos.push(await asAchica(f))}catch(e){ase.textContent='No pude leer una de las fotos.'}}ev.target.value='';asPinta()};
-let asTipo='';document.querySelectorAll('#asc button').forEach(b=>b.onclick=()=>{asTipo=b.textContent;document.querySelectorAll('#asc button').forEach(x=>x.classList.toggle('on',x===b))});
+document.getElementById('asin').onchange=async ev=>{for(const f of [...ev.target.files].slice(0,3-asFotos.length)){try{asFotos.push(await asAchica(f))}catch(e){asBurbuja('ag','No pude leer una de las fotos.')}}ev.target.value='';asPinta()};
 /* filtro: solo se aceptan pedidos sobre la presentación */
 const AS_TEMA=['diapositiva','slide','pantalla','presentacion','guion','frase','texto','titulo','palabra','icono','tarjeta','mapa','ruta','brazo','imagen','foto','captura','video','reel','color','letra','orden','parte','seccion','bloque','paso','dato','cifra','precio','numero','nombre','logo','qr','link','pregunta','cierre','intro','inicio','final','tiempo','minuto','cronometro','teleprompter','ejemplo','herramienta'];
 const AS_ACCION=['cambi','quit','agreg','pon','coloc','muev','mover','sub','baj','correg','corrij','reemplaz','elimin','borr','añad','anad','mostr','muestr','ajust','acort','alarg','escrib','dice','diga','decir','falta','sobra','actualiz','inclu','resalt','quiero','quisiera','necesito','deberia'];
-function asEsDeLaPresentacion(t){const n=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const w=n.split(/[^a-z0-9ñ]+/).filter(Boolean);
+function asEsDeLaPresentacion(t){const n=t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const w=n.split(/[^a-z0-9ñ]+/).filter(Boolean);
   const tema=w.some(x=>AS_TEMA.some(k=>x.startsWith(k))),accion=w.some(x=>AS_ACCION.some(k=>x.startsWith(k)));return w.length>=4&&tema&&accion}
-function asLista(){let l=[];try{l=JSON.parse(localStorage.asEnviadas||'[]')}catch(e){}document.getElementById('asl').innerHTML=l.slice(-5).reverse().map(x=>`<div><b>${x.ok?'Enviada':'Guardada aquí (sin enviar)'}</b> · ${x.hora} · ${x.fotos} foto(s)<br>${x.texto.replace(/</g,'&lt;').slice(0,140)}</div>`).join('')}
+const asRpc=async(fn,body)=>{const c=window.PETICIONES;const r=await fetch(c.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+c.key,'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(fn);return r.json()};
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
 async function asEnviar(){
-  if(asVoz)asHablar();const texto=ast.value.trim();
-  if(!asTipo){ase.textContent='Primero elige qué quieres cambiar (paso 1).';return}
-  if(!texto){ase.textContent='Explica el cambio, escrito o hablado (paso 2).';return}
-  if(!asEsDeLaPresentacion(texto)){ase.textContent='Eso no parece un cambio de la presentación. Aquí solo se piden cambios de las diapositivas: di qué diapositiva o qué parte, y qué quieres cambiar, quitar o agregar.';return}
-  const d=asDonde(),cfg=window.PETICIONES,b=document.getElementById('asenv');b.disabled=true;ase.textContent='Enviando…';let ok=false,rutas=[];
+  if(asOcupado)return;if(asVoz)asCalla();const texto=ast.value.trim();if(!texto&&!asFotos.length)return;
+  if(asPideCodigo){asPideCodigo=false;localStorage.asCodigo=texto;ast.value='';asAlto();asBurbuja('yo','••••••');return asManda()}
+  const d=asDonde();asBurbuja('yo',esc(texto)+asFotos.map(f=>`<img src="${f.url}" alt="">`).join(''));asDice('yo',texto,true);asm.lastChild.remove();
+  const fotos=asFotos.map(f=>f.url);ast.value='';asAlto();asFotos=[];asPinta();
+  if(!asEsDeLaPresentacion(texto)){asDice('ag','Solo puedo ayudarte con cambios de las diapositivas de la masterclass. Dime qué parte es y qué quieres cambiar, quitar o agregar.');return}
+  if(!window.PETICIONES){asDice('ag','Todavía no estoy conectado para aplicar cambios. Deibys lo activa pronto; tu pedido no se envió.');return}
+  asPend={p_id:crypto.randomUUID(),p_quien:P,p_frase:d.frase+1,p_pantalla:d.mapa,p_frase_texto:d.texto,p_peticion:texto,p_fotos:fotos};
+  if(!localStorage.asCodigo){asPideCodigo=true;asDice('ag','Antes de aplicar cambios, escribe tu código de acceso (te lo pasó Deibys).',false);return}
+  return asManda()}
+async function asManda(){
+  const pet=asPend;if(!pet)return;asOcupado=true;as.classList.add('ocupado');
+  const car=asBurbuja('ag carga','<span class="chispa"></span><em>Enviando el cambio…</em>'),di=t=>car.lastChild.textContent=t;
   try{
-    if(cfg&&cfg.url){const cab={apikey:cfg.key,Authorization:'Bearer '+cfg.key},id=Date.now()+'-'+Math.random().toString(36).slice(2,8);
-      for(let k=0;k<asFotos.length;k++){const ruta=P+'/'+id+'-'+(k+1)+'.jpg';const r=await fetch(cfg.url+'/storage/v1/object/'+cfg.bucket+'/'+ruta,{method:'POST',headers:{...cab,'content-type':'image/jpeg'},body:asFotos[k].blob});if(!r.ok)throw new Error('foto');rutas.push(ruta)}
-      const r=await fetch(cfg.url+'/rest/v1/'+cfg.tabla,{method:'POST',headers:{...cab,'content-type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({quien:P,frase:d.frase+1,pantalla:d.mapa,frase_texto:d.texto,peticion:'['+asTipo+'] '+texto,fotos:rutas})});
-      if(!r.ok)throw new Error('envio');ok=true}
-  }catch(e){ok=false}
-  let l=[];try{l=JSON.parse(localStorage.asEnviadas||'[]')}catch(e){}l.push({ok,hora:new Date().toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'}),texto,fotos:asFotos.length});localStorage.asEnviadas=JSON.stringify(l.slice(-20));
-  b.disabled=false;
-  if(ok){asTipo='';document.querySelectorAll('#asc button').forEach(x=>x.classList.remove('on'));ase.textContent='Enviada. Deibys la revisa y ajusta la presentación.';ast.value='';asFotos=[];asPinta()}
-  else ase.textContent=(cfg&&cfg.url)?'No se pudo enviar. Revisa tu internet e intenta otra vez.':'Todavía no está conectado el envío: tu texto quedó guardado en este computador.';
-  asLista();
-}
+    const r=await asRpc('peticion_crear',{...pet,p_codigo:localStorage.asCodigo});
+    if(r==='codigo'){car.remove();localStorage.removeItem('asCodigo');asPideCodigo=true;asDice('ag','Ese código no es correcto. Escríbelo otra vez.',false);asOcupado=false;as.classList.remove('ocupado');return}
+    if(r!=='ok')throw new Error('crear');
+    const pasos=['Leyendo tu diapositiva…','Aplicando el cambio…','Revisando que todo cuadre…','Publicando la nueva versión…'];let t0=Date.now(),fin=null,k=0;
+    while(Date.now()-t0<12*60000){await espera(4000);let e;try{e=await asRpc('peticion_estado',{p_id:pet.p_id})}catch(x){continue}
+      if(e.estado==='nueva')di(Date.now()-t0>60000?'El computador de Deibys parece apagado. Tu pedido queda guardado y se aplica cuando lo prenda.':'En cola: esperando el computador de Deibys…');
+      else if(e.estado==='trabajando')di(pasos[Math.min(pasos.length-1,Math.floor(k++/5))]);
+      else{fin=e;break}}
+    car.remove();
+    if(!fin)asDice('ag','Sigue en proceso. Vuelve a abrir la página en unos minutos para ver el cambio.');
+    else if(fin.estado==='hecha'){asDice('ag',fin.respuesta||'Listo, cambio aplicado.');const b=asBurbuja('ag','<button class="ver">Ver el cambio</button>');b.firstChild.onclick=()=>{location.href=location.pathname+'?p='+P+'&r='+Date.now()+'#f='+pet.p_frase}}
+    else asDice('ag',fin.respuesta||'No pude aplicar ese cambio. Intenta explicarlo de otra forma.');
+    asPend=null;
+  }catch(e){car.remove();asDice('ag','No se pudo enviar. Revisa tu internet e intenta otra vez.')}
+  asOcupado=false;as.classList.remove('ocupado')}
 document.getElementById('asenv').onclick=asEnviar;
+{const m=location.hash.match(/f=(\d+)/);if(m)setTimeout(()=>scrollTo({top:(+m[1]-1+0.8)*innerHeight,behavior:'instant'}),300)}
 /* ---- seguir la voz: reconoce lo que dices y avanza guion y presentación ---- */
 let voz=null,GW=[],wp=0,fraseAct=-1,fallos=0,previa='',pasoVoz=-1;
 const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w=>w.length>3);
