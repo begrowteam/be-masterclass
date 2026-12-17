@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deibys · Masterclass 22-dic</title>
+<meta property="og:title" content="BE Masterclass · 22 de diciembre"><meta property="og:description" content="Presentación interactiva: Camilo Zambrano, Deibys Robles y David Quiñonez."><meta property="og:image" content="https://begrowteam.github.io/be-masterclass/portada-v1.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#111;color:#f5f2ec;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+#largo{width:1px}
+#escena{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:54px 4vw 150px;overflow:hidden}
+.capa{position:absolute;inset:54px 4vw 150px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .5s;pointer-events:none}
+.capa.on{opacity:1}
+.marco{position:relative;height:100%;max-width:100%;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff22;background:#000}
+.marco .barra{position:absolute;top:0;left:0;right:0;height:30px;background:#232323;z-index:3;display:flex;align-items:center;gap:7px;padding:0 12px;font-size:12.5px;color:#bbb;letter-spacing:.02em}
+.marco .barra i{width:11px;height:11px;border-radius:50%;background:#ff5f57;display:block}
+.marco .barra i:nth-child(2){background:#febc2e}.marco .barra i:nth-child(3){background:#28c840;margin-right:10px}
+.lienzo{position:absolute;top:30px;left:0;right:0;bottom:0;overflow:hidden}
+.zoom{position:absolute;inset:0;transition:transform 1s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.zoom img{width:100%;height:100%;display:block;object-fit:fill}
+.punto{position:absolute;width:0;height:0;transition:left 1s cubic-bezier(.2,.8,.2,1),top 1s cubic-bezier(.2,.8,.2,1),opacity .4s;z-index:4}
+.punto .aro{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border:5px solid #ff2a2a;border-radius:50%;box-shadow:0 0 0 3px #fff8,0 0 30px #ff2a2a}
+.punto .aro::after{content:"";position:absolute;inset:-5px;border:4px solid #ff2a2a;border-radius:50%;animation:pulso 1.4s ease-out infinite}
+@keyframes pulso{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.punto .rot{position:absolute;left:44px;top:-20px;white-space:nowrap;background:#ff2a2a;color:#fff;font-weight:800;font-size:clamp(15px,1.5vw,22px);padding:8px 16px;border-radius:99px;box-shadow:0 8px 24px #0009}
+.punto.izq .rot{left:auto;right:44px}
+.titulo{text-align:center;max-width:1100px}
+.titulo .k{font-size:clamp(13px,1.2vw,18px);letter-spacing:.22em;text-transform:uppercase;color:#EA5228;font-weight:800;margin-bottom:22px}
+.titulo h1{font-size:clamp(38px,6vw,92px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.035em}
+.titulo h1 em{font-style:normal;color:#EA5228}
+.titulo .s{margin-top:26px;font-size:clamp(17px,1.7vw,26px);color:#a9a39a}
+.pasos{display:grid;gap:14px;width:min(1000px,100%);margin-top:34px;text-align:left}
+.paso{display:flex;align-items:center;gap:20px;background:#1c1c1c;border:1px solid #ffffff14;border-radius:20px;padding:16px 24px;font-size:clamp(18px,2vw,30px);font-weight:600;opacity:.16;transform:translateX(-24px);transition:.5s}
+.paso.v{opacity:1;transform:none}
+.paso b{flex:none;width:54px;height:54px;border-radius:15px;background:#EA5228;color:#111;display:grid;place-items:center;font-size:26px;font-weight:900}
+.pasos.compacta{gap:9px;margin-top:22px}.pasos.compacta .paso{padding:10px 20px;font-size:clamp(16px,1.7vw,25px)}.pasos.compacta .paso b{width:42px;height:42px;font-size:21px;border-radius:12px}
+.qr{display:inline-flex;align-items:center;gap:22px;margin-top:26px;background:#fff;color:#111;border-radius:24px;padding:14px 26px 14px 14px;text-align:left;box-shadow:0 0 0 4px #ff2a2a,0 0 44px #ff2a2a77}.qr img{width:clamp(130px,19vh,210px);height:auto;display:block}.qr b{display:block;font-size:clamp(18px,1.9vw,28px);font-weight:800}.qr span{font-size:clamp(14px,1.3vw,19px);color:#555}
+.paso.ahora{border-color:#ff2a2a;box-shadow:0 0 0 2px #ff2a2a,0 0 34px #ff2a2a66}
+#texto{position:fixed;left:0;right:0;bottom:0;min-height:140px;padding:22px 6vw 30px;background:linear-gradient(#11111100,#111 28%);text-align:center;font-size:clamp(22px,2.6vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.015em;z-index:10}
+#texto span{opacity:.13;transition:opacity .25s}
+#texto span.v{opacity:1}
+#arriba{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:12;font-size:14px;color:#9a948b;font-weight:600}
+#arriba .marca b{color:#EA5228}
+#reloj{font-variant-numeric:tabular-nums;font-size:20px;font-weight:800;color:#f5f2ec;background:#1e1e1e;border:1px solid #ffffff22;border-radius:99px;padding:6px 16px;cursor:pointer}
+#reloj.rojo{background:#ff2a2a;border-color:#ff2a2a}
+#barra{position:fixed;top:0;left:0;height:4px;background:#EA5228;z-index:13;transition:width .2s}
+#ayuda{position:fixed;right:18px;bottom:12px;font-size:12px;color:#6d675f;z-index:11}
+#tp{position:fixed;z-index:30;width:440px;height:300px;right:24px;top:64px;min-width:260px;min-height:180px;background:#0b0b0b;border:2px solid #D1FE17;border-radius:16px;overflow:hidden;resize:both;display:none;flex-direction:column;box-shadow:0 24px 70px #000c}
+#tp.on{display:flex}#tp .asa{flex:none;height:26px;background:#D1FE17;color:#0b0b0b;font-size:12px;font-weight:900;letter-spacing:.08em;display:flex;align-items:center;justify-content:space-between;padding:0 10px;cursor:grab;user-select:none}
+#tp .asa b{cursor:pointer;font-size:16px;padding:0 4px}#tp iframe{flex:1;width:100%;border:0;background:#0b0b0b}#tp.mueve iframe{pointer-events:none}
+#bcr{font:inherit;font-size:13px;font-weight:800;color:#111;background:#D1FE17;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;margin-right:10px}#bcr.on{background:#262626;color:#fff;border:1px solid #ffffff33}#reloj{font-weight:800;font-size:18px}
+#bvz{font:inherit;font-size:13px;font-weight:800;color:#fff;background:#262626;border:1px solid #ffffff33;border-radius:99px;padding:7px 14px;cursor:pointer;margin-right:8px}#bvz.on{background:#fff;color:#111}#bvz.on::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff2a2a;margin-right:7px;animation:pulso2 1s infinite}@keyframes pulso2{50%{opacity:.25}}
+#bpr{font:inherit;font-size:13px;font-weight:800;color:#fff;background:#ff2a2a;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;margin-right:8px}
+#btp{font:inherit;font-size:13px;font-weight:800;color:#0b0b0b;background:#D1FE17;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;margin-right:8px}
+body.contp #reloj{display:none}
+body.vivo #texto,body.vivo #ayuda{display:none}body.vivo .capa{inset:54px 4vw 40px}
+.capa.preg .k{display:inline-block;background:#ff2a2a;color:#fff;padding:8px 18px;border-radius:99px;letter-spacing:.14em}.capa.preg h1{font-size:clamp(32px,4.6vw,72px)}.capa.preg .s{color:#fff;font-weight:700}
+.chips{display:flex;justify-content:center;align-items:center;margin-top:34px}.chips span{background:#1c1c1c;border:2px solid #EA5228;border-radius:16px;padding:14px 22px;font-size:clamp(15px,1.6vw,24px);font-weight:800}.chips i{width:clamp(18px,3vw,46px);height:3px;background:#EA5228}
+.capa.mapa{flex-direction:column;justify-content:center;gap:clamp(14px,3vh,34px)}
+.mk{font-size:clamp(12px,1.1vw,17px);letter-spacing:.22em;text-transform:uppercase;color:#EA5228;font-weight:800}
+.mh{font-size:clamp(26px,3.6vw,56px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.03em;text-align:center}.mh em{font-style:normal;color:#EA5228}
+.ruta{display:flex;align-items:flex-start;justify-content:center;width:100%;--t:clamp(50px,5.6vw,84px)}
+.nodo{flex:0 0 clamp(72px,8.6vw,132px);display:flex;flex-direction:column;align-items:center;gap:9px;opacity:.16;transform:scale(.78);transition:opacity .5s,transform .55s cubic-bezier(.2,1.5,.4,1);cursor:pointer;pointer-events:auto}
+.capa:not(.on) .nodo{pointer-events:none}
+.nodo.v{opacity:1;transform:none}
+.tile{width:var(--t);height:var(--t);border-radius:24%;background:var(--c);color:#fff;display:grid;place-items:center;transition:box-shadow .4s,transform .4s}
+.tile svg{width:52%;height:52%}
+.nodo.fin .tile{color:#111}
+.nodo.ahora .tile{box-shadow:0 0 0 4px #fff,0 0 44px var(--c);transform:scale(1.1)}
+.nn{font-size:clamp(11px,1.08vw,16px);font-weight:700;text-align:center;line-height:1.15}
+.np{font-size:clamp(11px,1vw,15px);font-weight:800;background:#fff;color:#111;border-radius:99px;padding:3px 10px}
+.lin{flex:1 1 10px;max-width:56px;height:4px;margin-top:calc(var(--t)/2 - 2px);background:#ffffff1c;border-radius:9px;position:relative;overflow:hidden}
+.lin i{position:absolute;inset:0;background:#EA5228;transform:scaleX(0);transform-origin:left;transition:transform .6s ease-out}.lin.v i{transform:scaleX(1)}
+.det{min-height:clamp(120px,34vh,360px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;opacity:0}
+.det.v{animation:sube .5s ease-out forwards}@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dt{font-size:clamp(20px,2.7vw,40px);font-weight:800;text-align:center;letter-spacing:-.02em;max-width:1000px}
+.dv .cap{height:clamp(110px,27vh,300px);border-radius:14px;box-shadow:0 20px 60px #000a,0 0 0 1px #ffffff22;display:block}
+/* el mapa se arma solo: nada está dibujado hasta que lo dices; sale el ícono, se despliega el brazo y aparece la tarjeta */
+.ruta{margin:clamp(96px,19vh,190px) 0;--b:clamp(18px,4vh,40px);--cw:clamp(150px,17.5vw,260px)}
+.nodo{position:relative;opacity:0;transform:scale(.3)}
+.nn{display:none}.conimg .nn{display:block}
+.lin{background:transparent}
+.brazo{position:absolute;left:calc(50% - 2px);width:4px;height:0;background:var(--c);border-radius:4px;transition:height .35s ease-out .3s}
+.ar .brazo{bottom:calc(100% + 7px)}.ab .brazo{top:calc(100% + 7px)}
+.nodo.v .brazo{height:var(--b)}
+.tarj{position:absolute;left:50%;width:var(--cw);transform:translateX(-50%) scale(.5);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1) .55s,opacity .35s .55s,box-shadow .4s;background:#1b1b1b;border:2px solid var(--c);border-radius:16px;padding:10px 12px;text-align:center;cursor:pointer}
+.ar .tarj{bottom:calc(100% + 7px + var(--b));transform-origin:50% 100%}.ab .tarj{top:calc(100% + 7px + var(--b));transform-origin:50% 0}
+.nodo.v .tarj{opacity:.8;transform:translateX(-50%)}
+.nodo.ahora .tarj{opacity:1;box-shadow:0 0 34px color-mix(in srgb,var(--c) 55%,transparent)}
+.tarj b{display:block;font-size:clamp(13px,1.3vw,19px);line-height:1.15}
+.tarj span{display:block;font-size:clamp(11px,1.05vw,15px);color:#cfc9bf;margin-top:4px;line-height:1.22;font-weight:500}
+.tarj em{display:inline-block;font-style:normal;font-weight:800;font-size:clamp(11px,1vw,15px);background:#fff;color:#111;border-radius:99px;padding:2px 10px;margin-top:5px}
+.det{min-height:0}.dt{color:#a9a39a;font-weight:600}
+.conimg .ruta{margin:0}.conimg .brazo,.conimg .tarj{display:none}.conimg .nodo:not(.v){opacity:.16;transform:scale(.78)}.conimg .lin{background:#ffffff1c}
+.dv .qr{position:fixed;right:4vw;bottom:160px;margin:0;transform:scale(.8);transform-origin:100% 100%}
+.visor{display:none;flex:1 1 0;min-height:0;width:100%;align-items:center;justify-content:center}
+.capa.mapa.conimg{justify-content:flex-start;gap:clamp(8px,1.6vh,16px)}
+.conimg .visor{display:flex}.conimg .det,.conimg .mh{display:none}
+.conimg .ruta{--t:clamp(34px,3.3vw,48px)}.conimg .nodo{gap:5px}.conimg .nn{font-size:clamp(10px,.9vw,13px)}
+.visor .marco{height:auto}
+#tres{margin-left:14px}#tres a{color:#a9a39a;text-decoration:none;font-size:12px;font-weight:700;border:1px solid #ffffff22;border-radius:99px;padding:4px 10px;margin-right:5px}#tres a.yo{background:#EA5228;color:#111;border-color:#EA5228}
+#bas{font:inherit;font-size:13px;font-weight:800;color:#111;background:#fff;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;margin-right:8px}
+#as{position:fixed;z-index:40;right:16px;top:60px;bottom:16px;width:min(420px,94vw);background:#161616;border:1px solid #ffffff2a;border-radius:20px;box-shadow:0 30px 80px #000c;padding:16px;display:none;flex-direction:column;gap:10px;overflow:auto}
+#as.on{display:flex}
+#as .ah{display:flex;justify-content:space-between;align-items:center;font-size:17px}#as .ah i{font-style:normal;font-size:24px;cursor:pointer;color:#aaa;padding:0 6px}
+#as .am{font-size:13px;color:#a9a39a;line-height:1.35;background:#1f1f1f;border-radius:12px;padding:10px 12px}#as .am b{color:#EA5228}
+#ast{min-height:130px;resize:vertical;background:#0d0d0d;color:#fff;border:1px solid #ffffff2a;border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.4}
+#asf{display:flex;flex-wrap:wrap;gap:8px}#asf div{position:relative}#asf img{width:74px;height:74px;object-fit:cover;border-radius:10px;display:block}#asf i{position:absolute;right:-6px;top:-6px;background:#ff2a2a;color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-style:normal;font-size:13px;cursor:pointer}
+#as .ab{display:flex;gap:8px;flex-wrap:wrap}#as .ab button{font:inherit;font-weight:800;font-size:14px;border-radius:99px;padding:10px 16px;cursor:pointer;border:1px solid #ffffff33;background:#262626;color:#fff}
+#asmic.on{background:#ff2a2a;border-color:#ff2a2a}#asenv{background:#D1FE17!important;color:#111!important;border-color:#D1FE17!important;margin-left:auto}
+#ase{font-size:14px;font-weight:700;min-height:18px}#asl{font-size:13px;color:#a9a39a;display:grid;gap:6px}#asl div{background:#1f1f1f;border-radius:10px;padding:8px 10px}#asl b{color:#fff}
+#preg{position:fixed;left:50%;top:64px;transform:translate(-50%,-140%);z-index:20;background:#ff2a2a;color:#fff;border-radius:18px;padding:12px 24px;display:flex;gap:14px;align-items:center;font-size:clamp(16px,1.8vw,26px);font-weight:700;max-width:86vw;transition:transform .5s cubic-bezier(.2,1.3,.4,1),opacity .3s;box-shadow:0 14px 40px #000a;opacity:0;pointer-events:none}
+#preg.v{transform:translate(-50%,0);opacity:1}#preg b{font-size:.6em;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#ff2a2a;border-radius:99px;padding:5px 12px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="barra"></div>
+<div id="arriba"><div class="marca"><b>BE</b> · Masterclass · <span id="quien"></span> <span id="tres"><a href="?p=camilo">Camilo</a><a href="?p=deibys">Deibys</a><a href="?p=david">David</a></span></div><div><button id="bvz" title="Tecla V · la presentación avanza con lo que vas diciendo">Seguir mi voz</button><button id="btp" title="Tecla P · para ensayar">Teleprompter</button><button id="bpr" title="Ventana aparte: no sale cuando compartes solo la pestaña">Privado (en vivo)</button><button id="bas" title="Pedir un cambio en esta parte: escrito, hablado o con fotos">Pedir cambio</button><button id="bcr" title="Tecla T · inicia o pausa los 20 minutos · doble clic: volver a 20:00">Iniciar cronómetro</button><span id="cuenta"></span> &nbsp; <span id="reloj" title="Clic para iniciar / pausar">20:00</span></div></div>
+<div id="escena"></div>
+<div id="texto"></div>
+<div id="ayuda">Desliza o usa → ← · V = seguir mi voz · P = teleprompter · S = subtítulos · T = cronómetro · F = pantalla completa</div>
+<div id="tp"><div class="asa"><span>⠿ TELEPROMPTER · arrástrame</span><b id="tpx" title="Cerrar">×</b></div><iframe id="tpf" data-src="teleprompter.html?emb=11"></iframe></div>
+<div id="as"><div class="ah"><b>Asistente de cambios</b><i id="asx" title="Cerrar">×</i></div>
+<div class="am">Cambio para: <b id="asq"></b><br><span id="asd"></span></div>
+<textarea id="ast" placeholder="Di o escribe qué quieres cambiar aquí. Ejemplo: «en esta parte quiero mostrar mi pantalla de ChatGPT»"></textarea>
+<div id="asf"></div>
+<div class="ab"><button id="asmic">Hablar</button><button id="asfoto">Adjuntar fotos</button><input type="file" id="asin" accept="image/*" multiple hidden><button id="asenv">Enviar a Deibys</button></div>
+<div id="ase"></div><div id="asl"></div></div>
+<div id="largo"></div>
+<script src="iconos.js?v=19"></script>
+<script>
+const C={claude:'#D97757',ig:'#E1306C',azul:'#2D7FF9',meta:'#0866FF',verde:'#16A34A',morado:'#7C3AED',gris:'#3A3A3C',ambar:'#F59E0B',teal:'#0EA5A4',rojo:'#EF4444'};
+const P=(new URLSearchParams(location.search).get('p')||'deibys').replace(/[^a-z]/g,'');
+document.write('<script src="peticiones-config.js?v=25"><\/script><script src="guion-'+P+'.js?v=25"><\/script><script src="mapas-'+P+'.js?v=25"><\/script>');
+</script>
+<script>
+/* Cada escena: una captura (img) o una lámina de texto. Cada paso: lo que dices + a dónde señala el punto rojo (x,y en % de la captura) + zoom. */
+/* ubica cada mapa y cada nodo en el guion por sus palabras: así el guion se puede cambiar sin tocar números */
+const nrm0=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w=>w.length>3);
+const eq0=(g,w)=>g===w||(w.length>5&&g.startsWith(w.slice(0,5)));
+{const GP=GUION.map(nrm0);let cur=0,curF=0;
+ const busca=(q,desde,minF)=>{const ws=nrm0(q);for(let i=desde;i<GP.length;i++){let ult=-1,ok=true;for(const w of ws){const k=GP[i].findIndex(g=>eq0(g,w));if(k<0){ok=false;break}ult=Math.max(ult,k)}
+   if(!ok)continue;const f=i+0.03+0.62*(ult+1)/GP[i].length-0.02;if(f>=minF)return {i,f}}return null};
+ MAPAS.forEach(m=>{const r=busca(m.ini,cur,0);if(!r){console.error('MAPA sin frase:',m.ini);m.ini=cur}else{m.ini=r.i;cur=r.i}curF=m.ini;
+   m.nodos.forEach(n=>{const r=busca(n.q,cur,curF);if(!r){console.error('NODO sin frase:',n.q);n.f=curF}else{n.f=r.f;cur=r.i;curF=r.f}})});}
+document.getElementById('quien').textContent=QUIEN.nombre;document.title=QUIEN.corto+' · Masterclass 22-dic';document.querySelectorAll('#tres a').forEach(a=>a.classList.toggle('yo',a.getAttribute('href')==='?p='+P));
+const escena=document.getElementById('escena'),texto=document.getElementById('texto');
+const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONOS[n]||''}</svg>`;
+const PASOS=GUION.map(t=>({t:t.replace(/^PASO \d+ · /,'')}));
+MAPAS.forEach((m,k)=>{
+  const c=document.createElement('div');c.className='capa mapa';
+  c.innerHTML=`<div class="mk">${m.k}</div><h1 class="mh">${m.h}</h1><div class="ruta">${m.nodos.map((n,j)=>`${j?'<div class="lin"><i></i></div>':''}<div class="nodo${n.fin?' fin':''} ${j%2?'ab':'ar'}" style="--c:${n.c||'#D1FE17'}" data-f="${n.f}"><div class="tile">${ico(n.i)}</div><div class="nn">${n.n}</div><div class="brazo"></div><div class="tarj"><b>${n.n}</b>${n.p?`<em>${n.p}</em>`:''}${n.d?`<span>${n.d}</span>`:''}</div></div>`).join('')}</div><div class="det"><div class="dt"></div><div class="dv"></div></div><div class="visor"><div class="marco"><div class="barra"><i></i><i></i><i></i><span></span></div><div class="lienzo"><div class="zoom"><img alt=""><div class="punto"><div class="aro"></div><div class="rot"></div></div></div></div></div></div>`;
+  {const im=c.querySelector('.visor img'),marco=c.querySelector('.marco'),vis=c.querySelector('.visor');
+   m.ajustar=()=>{if(!im.naturalWidth)return;const caja=vis.getBoundingClientRect();if(!caja.height)return;const r=im.naturalWidth/im.naturalHeight;let h=caja.height-30,w=h*r;if(w>caja.width){w=caja.width;h=w/r}marco.style.width=w+'px';marco.style.height=(h+30)+'px'};
+   im.addEventListener('load',m.ajustar);addEventListener('resize',m.ajustar)}
+  escena.appendChild(c);m.el=c;m.fin=(MAPAS[k+1]?MAPAS[k+1].ini:GUION.length)-1;
+  c.querySelectorAll('.nodo').forEach(d=>d.onclick=()=>{const f=Math.floor(+d.dataset.f);if(voz&&iniF.length){wp=iniF[f]+nF[f];ultimas=[]}scrollTo({top:(f+0.8)*innerHeight,behavior:'instant'})});
+});
+const pg=document.createElement('div');pg.id='preg';pg.innerHTML='<b>Pregunta al chat</b><span></span>';document.body.appendChild(pg);
+document.getElementById('largo').style.height=(PASOS.length*100+100)+'vh';
+
+let actual=-1,mapaAct=null,nodoAct=null;
+function pintar(){
+  const pos=Math.min(PASOS.length-0.001,scrollY/innerHeight),i=Math.floor(pos),f=pos-i,p=PASOS[i];
+  let m=MAPAS[0];MAPAS.forEach(x=>{if(x.ini<=i)m=x});
+  if(m!==mapaAct){mapaAct=m;nodoAct=null;MAPAS.forEach(x=>x.el.classList.toggle('on',x===m))}
+  let ult=-1;m.nodos.forEach((n,j)=>{if(n.f<=pos+1e-6)ult=j});
+  const clave=m.k+ult;
+  if(clave!==nodoAct){nodoAct=clave;
+    const nd=m.el.querySelectorAll('.nodo'),ln=m.el.querySelectorAll('.lin');
+    nd.forEach((d,j)=>{d.classList.toggle('v',j<=ult);d.classList.toggle('ahora',j===ult);if(j)ln[j-1].classList.toggle('v',j<=ult)});
+    const n=ult>=0?m.nodos[ult]:null,dt=m.el.querySelector('.dt'),dv=m.el.querySelector('.dv'),det=m.el.querySelector('.det');
+    det.classList.remove('v');void det.offsetWidth;det.classList.add('v');
+    dt.textContent=n?'':(m.s||'');
+    const con=!!(n&&n.img);m.el.classList.toggle('conimg',con);
+    if(con){const im=m.el.querySelector('.visor img'),z=m.el.querySelector('.zoom'),pt=m.el.querySelector('.punto'),sc=n.z||1;
+      if(!im.src.endsWith('/'+n.img))im.src='img/'+n.img;m.el.querySelector('.barra span').textContent=n.n;m.ajustar();
+      const tx=Math.max(-(sc-1)*100,Math.min(0,50-n.x*sc)),ty=Math.max(-(sc-1)*100,Math.min(0,50-n.y*sc));
+      z.style.transformOrigin='0 0';z.style.transform=`translate(${tx}%,${ty}%) scale(${sc})`;
+      pt.style.left=n.x+'%';pt.style.top=n.y+'%';pt.style.transform=`scale(${1/sc})`;pt.classList.toggle('izq',!!n.izq);pt.querySelector('.rot').textContent=n.m||''}
+    dv.innerHTML=n&&n.qr?`<div class="qr"><img src="img/qr.svg" alt="QR"><div><b>Escanea y descarga el sistema</b><span>be-jarvis.netlify.app</span></div></div>`:'';
+  }
+  if(i!==actual){
+    actual=i;
+    const q=PREGS.includes(i);pg.classList.toggle('v',q);if(q)pg.lastChild.textContent=p.t;
+    texto.innerHTML=p.t.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+    avisaTP(i);
+  }
+  const sp=texto.children,visibles=Math.ceil(Math.min(1,f/0.6)*sp.length);
+  for(let n=0;n<sp.length;n++)sp[n].classList.toggle('v',n<visibles);
+  document.getElementById('barra').style.width=(pos/PASOS.length*100)+'%';
+}
+addEventListener('scroll',pintar,{passive:true});addEventListener('resize',()=>{actual=-1;nodoAct=null;pintar()});
+
+let irObj=null,irT=0;
+function ir(d){
+  const pos=(irObj!==null&&Date.now()-irT<900)?irObj:scrollY/innerHeight,i=Math.floor(pos),f=pos-i;let obj;
+  if(d>0)obj=(f<0.6?i:i+1)+0.8;else obj=Math.max(0,i-1)+0.8;
+  obj=Math.max(0,Math.min(PASOS.length-0.2,obj));
+  irObj=obj;irT=Date.now();
+  scrollTo({top:obj*innerHeight,behavior:'smooth'});
+}
+/* cronómetro de 20 minutos */
+let resto=20*60,corre=null;const reloj=document.getElementById('reloj');
+function verReloj(){const m=Math.floor(Math.abs(resto)/60),s=Math.abs(resto)%60;reloj.textContent=(resto<0?'-':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');reloj.classList.toggle('rojo',resto<=120)}
+const bcr=document.getElementById('bcr');
+function alternar(){if(corre){clearInterval(corre);corre=null}else corre=setInterval(()=>{resto--;verReloj()},1000);bcr.textContent=corre?'Pausar':'Seguir';bcr.classList.toggle('on',!!corre);
+  if(tpf&&tpf.contentWindow&&tpf.src)tpf.contentWindow.postMessage({tp:'reloj'},'*')}
+reloj.onclick=alternar;bcr.onclick=alternar;
+bcr.ondblclick=()=>{if(corre){clearInterval(corre);corre=null}resto=20*60;verReloj();bcr.textContent='Iniciar cronómetro';bcr.classList.remove('on')};
+addEventListener('keydown',ev=>{
+  if(ev.target.matches&&ev.target.matches('textarea,input'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(ev.key)){ev.preventDefault();ir(1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(ev.key)){ev.preventDefault();ir(-1)}
+  else if(ev.key==='t'||ev.key==='T')alternar();
+  else if(ev.key==='p'||ev.key==='P')verTP();
+  else if(ev.key==='v'||ev.key==='V')seguirVoz();
+  else if(ev.key==='s'||ev.key==='S'){document.body.classList.toggle('vivo');actual=-1;pintar()}
+  else if(ev.key==='f'||ev.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+
+/* teleprompter movible encima de la presentación */
+const tp=document.getElementById('tp');let tpf=document.getElementById('tpf'),priv=null;
+function avisaTP(i){if(voz)return;if((priv||tp.classList.contains('on'))&&tpf.contentWindow)tpf.contentWindow.postMessage({tp:'frase',i},'*')}
+function verTP(){const on=tp.classList.toggle('on');document.body.classList.toggle('contp',on);if(on&&!tpf.src){tpf.src=tpf.dataset.src+'&p='+P;tpf.onload=()=>avisaTP(Math.max(0,actual))}localStorage.tpOn=on?1:''}
+document.getElementById('btp').onclick=verTP;document.getElementById('tpx').onclick=verTP;
+try{const g=JSON.parse(localStorage.tpPos||'null');if(g){tp.style.left=g.l+'px';tp.style.top=g.t+'px';tp.style.right='auto';tp.style.bottom='auto';if(g.w){tp.style.width=g.w+'px';tp.style.height=g.h+'px'}}}catch(e){}
+const guarda=()=>{const r=tp.getBoundingClientRect();localStorage.tpPos=JSON.stringify({l:r.left,t:r.top,w:r.width,h:r.height})};
+tp.querySelector('.asa').addEventListener('pointerdown',e=>{if(e.target.id==='tpx')return;const r=tp.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;tp.classList.add('mueve');e.target.setPointerCapture&&tp.querySelector('.asa').setPointerCapture(e.pointerId);
+  const mv=ev=>{tp.style.left=Math.max(0,Math.min(innerWidth-80,ev.clientX-dx))+'px';tp.style.top=Math.max(0,Math.min(innerHeight-30,ev.clientY-dy))+'px';tp.style.right='auto';tp.style.bottom='auto'};
+  const up=()=>{tp.classList.remove('mueve');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);guarda()};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+new ResizeObserver(()=>{if(tp.classList.contains('on'))guarda()}).observe(tp);
+const oye=ev=>{const m=ev.data||{};if(m.tp==='nav')ir(m.d)};addEventListener('message',oye);
+async function privado(){
+  if(priv){priv.close();return}
+  if(!('documentPictureInPicture' in window)){document.getElementById('bpr').textContent='Solo en Chrome';return}
+  if(tp.classList.contains('on'))verTP();
+  const w=await documentPictureInPicture.requestWindow({width:520,height:440});priv=w;
+  w.document.body.style.cssText='margin:0;background:#0b0b0b;overflow:hidden';
+  const fr=w.document.createElement('iframe');fr.src=new URL('teleprompter.html?emb=11&p='+P,location.href).href;fr.style.cssText='border:0;width:100vw;height:100vh;display:block';
+  w.document.body.appendChild(fr);const viejo=tpf;tpf=fr;fr.onload=()=>avisaTP(Math.max(0,actual));
+  w.addEventListener('message',oye);document.body.classList.add('contp','vivo');actual=-1;pintar();document.getElementById('bpr').textContent='Cerrar privado';
+  w.addEventListener('pagehide',()=>{priv=null;tpf=viejo;document.body.classList.remove('contp','vivo');actual=-1;pintar();document.getElementById('bpr').textContent='Privado (en vivo)'});
+}
+document.getElementById('bpr').onclick=privado;
+/* ---- asistente de cambios: escribir, hablar o adjuntar fotos, y enviarlo a Deibys ---- */
+const as=document.getElementById('as'),ast=document.getElementById('ast'),ase=document.getElementById('ase');let asFotos=[],asVoz=null;
+function asDonde(){const i=Math.max(0,actual);return {frase:i,mapa:(mapaAct||MAPAS[0]).k,texto:PASOS[i].t}}
+function verAS(){const on=as.classList.toggle('on');if(on){const d=asDonde();document.getElementById('asq').textContent=QUIEN.nombre;document.getElementById('asd').textContent='«'+d.mapa+'» · frase '+(d.frase+1)+': '+d.texto;asLista();ast.focus()}else if(asVoz)asHablar()}
+document.getElementById('bas').onclick=verAS;document.getElementById('asx').onclick=verAS;
+function asHablar(){const b=document.getElementById('asmic');
+  if(asVoz){const v=asVoz;asVoz=null;v.onend=null;v.stop();b.classList.remove('on');b.textContent='Hablar';return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){ase.textContent='El micrófono solo funciona en Google Chrome.';return}
+  if(voz)seguirVoz();
+  const r=new SR();r.lang='es-CO';r.continuous=true;r.interimResults=true;const base=ast.value?ast.value.trim()+' ':'';let fijo='';
+  r.onresult=ev=>{let prov='';for(let n=ev.resultIndex;n<ev.results.length;n++){const t=ev.results[n][0].transcript;if(ev.results[n].isFinal)fijo+=t+' ';else prov+=t}ast.value=base+fijo+prov};
+  r.onend=()=>{if(asVoz===r){try{r.start()}catch(e){}}};
+  r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='audio-capture'){asVoz=null;b.classList.remove('on');b.textContent='Hablar';ase.textContent='Permite el micrófono: clic en el candado junto a la dirección.'}};
+  asVoz=r;r.start();b.classList.add('on');b.textContent='Escuchando… (clic para parar)';ase.textContent='';
+}
+document.getElementById('asmic').onclick=asHablar;
+function asPinta(){const c=document.getElementById('asf');c.innerHTML='';asFotos.forEach((f,k)=>{const d=document.createElement('div');d.innerHTML=`<img src="${f.url}" alt=""><i>×</i>`;d.lastChild.onclick=()=>{asFotos.splice(k,1);asPinta()};c.appendChild(d)})}
+async function asAchica(file){const im=await createImageBitmap(file),m=1600,e=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*e);cv.height=Math.round(im.height*e);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return {blob,url:URL.createObjectURL(blob)}}
+document.getElementById('asfoto').onclick=()=>document.getElementById('asin').click();
+document.getElementById('asin').onchange=async ev=>{for(const f of [...ev.target.files].slice(0,8-asFotos.length)){try{asFotos.push(await asAchica(f))}catch(e){ase.textContent='No pude leer una de las fotos.'}}ev.target.value='';asPinta()};
+function asLista(){let l=[];try{l=JSON.parse(localStorage.asEnviadas||'[]')}catch(e){}document.getElementById('asl').innerHTML=l.slice(-5).reverse().map(x=>`<div><b>${x.ok?'Enviada':'Guardada aquí (sin enviar)'}</b> · ${x.hora} · ${x.fotos} foto(s)<br>${x.texto.replace(/</g,'&lt;').slice(0,140)}</div>`).join('')}
+async function asEnviar(){
+  if(asVoz)asHablar();const texto=ast.value.trim();if(!texto&&!asFotos.length){ase.textContent='Escribe, habla o adjunta algo primero.';return}
+  const d=asDonde(),cfg=window.PETICIONES,b=document.getElementById('asenv');b.disabled=true;ase.textContent='Enviando…';let ok=false,rutas=[];
+  try{
+    if(cfg&&cfg.url){const cab={apikey:cfg.key,Authorization:'Bearer '+cfg.key},id=Date.now()+'-'+Math.random().toString(36).slice(2,8);
+      for(let k=0;k<asFotos.length;k++){const ruta=P+'/'+id+'-'+(k+1)+'.jpg';const r=await fetch(cfg.url+'/storage/v1/object/'+cfg.bucket+'/'+ruta,{method:'POST',headers:{...cab,'content-type':'image/jpeg'},body:asFotos[k].blob});if(!r.ok)throw new Error('foto');rutas.push(ruta)}
+      const r=await fetch(cfg.url+'/rest/v1/'+cfg.tabla,{method:'POST',headers:{...cab,'content-type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({quien:P,frase:d.frase+1,pantalla:d.mapa,frase_texto:d.texto,peticion:texto,fotos:rutas})});
+      if(!r.ok)throw new Error('envio');ok=true}
+  }catch(e){ok=false}
+  let l=[];try{l=JSON.parse(localStorage.asEnviadas||'[]')}catch(e){}l.push({ok,hora:new Date().toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'}),texto,fotos:asFotos.length});localStorage.asEnviadas=JSON.stringify(l.slice(-20));
+  b.disabled=false;
+  if(ok){ase.textContent='Enviada. Deibys la revisa y ajusta la presentación.';ast.value='';asFotos=[];asPinta()}
+  else ase.textContent=(cfg&&cfg.url)?'No se pudo enviar. Revisa tu internet e intenta otra vez.':'Todavía no está conectado el envío: tu texto quedó guardado en este computador.';
+  asLista();
+}
+document.getElementById('asenv').onclick=asEnviar;
+/* ---- seguir la voz: reconoce lo que dices y avanza guion y presentación ---- */
+let voz=null,GW=[],wp=0,fraseAct=-1,fallos=0,previa='',pasoVoz=-1;
+const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w=>w.length>3);
+let iniF=[],nF=[];
+async function preparaVoz(){
+  if(GW.length)return;
+  GUION.forEach((fr,i)=>{iniF[i]=GW.length;nrm(fr).forEach(w=>GW.push({w,i}));nF[i]=GW.length-iniF[i]});
+  const df={};GUION.forEach(fr=>new Set(nrm(fr).map(w=>w.slice(0,5))).forEach(k=>df[k]=(df[k]||0)+1));GW.forEach(g=>g.peso=Math.log(GUION.length/df[g.w.slice(0,5)]));
+}
+const igual=(g,w)=>g===w||(w.length>5&&g.startsWith(w.slice(0,5)))||(g.length>5&&w.startsWith(g.slice(0,5)));
+let ultimas=[];
+function buscaFrase(){
+  // mira las últimas palabras que dijiste y busca en TODO el guion la frase que más se parece (adelante o atrás)
+  const rec=[...new Set(ultimas.slice(-5))],aqui=GW[Math.max(0,wp-1)].i;let mejor=-1,pm=0,seg=0,fin=0;
+  for(let i=0;i<GUION.length;i++){if(i===aqui)continue;let pts=0,n=0,ult=-1;
+    rec.forEach(w=>{for(let j=iniF[i];j<iniF[i]+nF[i];j++){if(igual(GW[j].w,w)){pts+=GW[j].peso;n++;if(j>ult)ult=j;break}}});
+    if(n<2||(n<3&&pts<7))continue;if(pts>pm){seg=pm;pm=pts;mejor=i;fin=ult}else if(pts>seg)seg=pts}
+  if(mejor>=0&&pm>=6&&pm>=seg+1.2){wp=fin+1;fallos=0;return true}
+  return false;
+}
+function oyo(palabras){
+  palabras.forEach(w=>{let ok=false;ultimas.push(w);if(ultimas.length>12)ultimas.shift();
+    const aqui=GW[Math.max(0,wp-1)].i;
+    for(let j=wp;j<Math.min(GW.length,wp+6);j++){if(wp>0&&GW[j].i>aqui&&GW[j].peso<2)continue;   // una muletilla («ahora», «entonces») sola no cambia de pantalla
+      if(igual(GW[j].w,w)){wp=j+1;ok=true;break}}
+    if(ok){fallos=0}else{fallos++;buscaFrase()}});
+  const i=GW[Math.min(GW.length-1,wp)].i,dicha=GW[Math.max(0,wp-1)].i;   // i = la que sigue por leer; dicha = la que acabas de decir
+  if(i!==fraseAct){fraseAct=i;if(tpf.contentWindow)tpf.contentWindow.postMessage({tp:'frase',i},'*')}
+  const av=nF[dicha]?Math.min(1,(wp-iniF[dicha])/nF[dicha]):1;scrollTo({top:(dicha+0.03+0.62*av)*innerHeight,behavior:'instant'});
+}
+function aviso(t){let e=document.getElementById('oido');if(!e){e=document.createElement('div');e.id='oido';e.style.cssText='position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:99;background:#000c;color:#fff;border:1px solid #ffffff33;border-radius:99px;padding:6px 16px;font-size:14px;font-weight:600;max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',5000)}
+async function seguirVoz(){
+  const b=document.getElementById('bvz');
+  if(voz){const v=voz;voz=null;v.onend=null;v.stop();clearInterval(window._vg);b.classList.remove('on');b.textContent='Seguir mi voz';return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const esChrome=/Chrome\//.test(navigator.userAgent)&&!/Edg\//.test(navigator.userAgent);
+  if(!SR||!esChrome){b.textContent='Ábrela en Chrome';aviso('La voz solo funciona en Google Chrome. Abre esta misma página en Chrome.');return}
+  await preparaVoz();
+  // arranca desde la frase que corresponde al paso que se está viendo
+  wp=iniF[Math.max(0,actual)]||0;fraseAct=-1;fallos=0;ultimas=[];
+  const r=new SR();r.lang='es-CO';r.continuous=true;r.interimResults=true;let hechas={};
+  let ult=Date.now();clearInterval(window._vg);window._vg=setInterval(()=>{if(voz!==r){clearInterval(window._vg);return}if(Date.now()-ult>8000)aviso('No te oigo. Habla más cerca del micrófono.')},3000);
+  r.onresult=ev=>{ult=Date.now();const tx=ev.results[ev.results.length-1][0].transcript.trim().split(/\s+/).slice(-7).join(' ');if(!document.body.classList.contains('vivo'))aviso('Oigo: '+tx);for(let n=ev.resultIndex;n<ev.results.length;n++){const w=nrm(ev.results[n][0].transcript),ya=hechas[n]||0;if(w.length>ya){oyo(w.slice(ya));hechas[n]=w.length}}};
+  r.onend=()=>{if(voz===r){hechas={};try{r.start()}catch(e){}}};
+  r.onerror=ev=>{const m={'not-allowed':'Permite el micrófono: clic en el candado junto a la dirección.','service-not-allowed':'Permite el micrófono: clic en el candado junto a la dirección.','audio-capture':'No encuentro el micrófono.','network':'Sin internet: la voz necesita conexión.'}[ev.error];if(m)aviso(m);
+    if(ev.error==='not-allowed'||ev.error==='service-not-allowed'||ev.error==='audio-capture'){voz=null;b.classList.remove('on');b.textContent='Seguir mi voz'}};
+  voz=r;r.start();b.classList.add('on');b.textContent='Escuchando';
+}
+document.getElementById('bvz').onclick=seguirVoz;
+if(localStorage.tpOn)verTP();
+pintar();
+</script>
+</body>
+</html>

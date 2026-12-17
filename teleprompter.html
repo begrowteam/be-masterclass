@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teleprompter · Droblez</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0b0b;color:#fff;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;overflow:hidden}
+#app{height:100vh;display:flex;flex-direction:column;background:#0b0b0b;color:#fff}
+#top{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#141414;border-bottom:1px solid #ffffff1c}
+#reloj{font-variant-numeric:tabular-nums;font-weight:900;font-size:clamp(26px,7vw,44px);line-height:1;color:#D1FE17;cursor:pointer;letter-spacing:-.02em}
+#reloj.aviso{color:#ffb020}#reloj.rojo{color:#ff3b3b;animation:late 1s infinite}@keyframes late{50%{opacity:.45}}
+#info{flex:1;min-width:0;font-size:12px;color:#a8a8a8;font-weight:700;line-height:1.25}
+#info b{display:block;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ritmo.tarde{color:#ff6b6b}#ritmo.bien{color:#D1FE17}
+button{font:inherit;font-size:12px;font-weight:800;color:#fff;background:#262626;border:1px solid #ffffff26;border-radius:9px;padding:7px 9px;cursor:pointer}
+button.on{background:#D1FE17;color:#0b0b0b;border-color:#D1FE17}
+#barras{flex:none;height:8px;position:relative;background:#1d1d1d}
+#bt,#bx{position:absolute;left:0;height:4px;width:0}#bt{top:0;background:#fff}#bx{top:4px;background:#D1FE17}
+#rollo{flex:1;overflow-y:auto;scroll-behavior:auto;padding:38vh 6% 60vh;position:relative}
+#rollo::-webkit-scrollbar{width:0}
+#guia{position:absolute;left:0;right:0;top:calc(50% + 28px);height:0;border-top:2px solid #D1FE1755;pointer-events:none;z-index:3}
+#guia::before{content:"▶";position:absolute;left:3px;top:-11px;color:#D1FE17;font-size:14px}
+#centro{flex:1;position:relative;display:flex;min-height:0}
+h2{margin:1.3em 0 .5em;font-size:.5em;letter-spacing:.14em;text-transform:uppercase;color:#0b0b0b;background:#D1FE17;display:inline-block;padding:.35em .8em;border-radius:99px;font-weight:900}
+p{margin:0 0 .62em;font-weight:700;line-height:1.24;letter-spacing:-.01em;opacity:.34;transition:opacity .25s}
+p.ya{opacity:.16}p.ahora{opacity:1}
+p.nota{font-size:.5em;font-weight:700;color:#ffb020;font-style:italic;opacity:.75;border-left:3px solid #ffb020;padding-left:.7em}
+#rollo{font-size:var(--tam,34px)}
+body.emb #flota,body.emb #pie{display:none}body.emb #top{padding:6px 8px;gap:6px}body.emb #reloj{font-size:30px}
+p.preg{display:flex;gap:.6em;align-items:flex-start;background:#D1FE1722;border:2px solid #D1FE17;border-radius:.5em;padding:.45em .6em;color:#D1FE17;cursor:pointer;opacity:.6}p.preg.ahora{opacity:1}p.preg i{flex:none;width:1.7em;height:.95em;margin-top:.12em;border-radius:99px;background:#D1FE17;position:relative}p.preg i::after{content:'';position:absolute;right:.09em;top:.09em;width:.77em;height:.77em;border-radius:50%;background:#0b0b0b}p.preg.hecha{color:#777;border-color:#444;background:none;text-decoration:line-through}p.preg.hecha i{background:#444}p.preg.hecha i::after{right:auto;left:.09em}
+#pie{flex:none;font-size:10.5px;color:#666;padding:4px 10px;text-align:center;background:#101010}
+</style></head><body><div id="app">
+<div id="top"><div id="reloj" title="Iniciar / pausar">20:00</div>
+<div id="info"><b id="bloque">Listo para empezar</b><span id="ritmo">Toca el reloj o la barra espaciadora</span></div>
+<button id="auto" title="Que baje solo">Auto</button><button id="menos">A−</button><button id="mas">A+</button><button id="flota" title="Ventana flotante encima de todo">Flotar</button><button id="cero" title="Volver al inicio">↺</button></div>
+<div id="barras"><div id="bt"></div><div id="bx"></div></div>
+<div id="centro"><div id="guia"></div><div id="rollo"></div></div>
+<div id="pie">Espacio: iniciar/pausar · ↓ ↑: siguiente/anterior frase · A: auto · + −: letra · blanco = tiempo · verde = guion</div>
+</div><script>document.write('<script src="tp-'+((new URLSearchParams(location.search).get('p')||'deibys').replace(/[^a-z]/g,''))+'.js?v=25"><\/script>')</script><script>
+const seg=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+const app=document.getElementById('app');let doc=document;const $=id=>doc.getElementById(id);
+const rollo=$('rollo');let frases=[];
+B.forEach((b,i)=>{const h=doc.createElement('h2');h.textContent=b.t+' · '+b.ini+' a '+b.fin;rollo.appendChild(h);rollo.appendChild(doc.createElement('br'));
+  b.p.forEach(x=>{const p=doc.createElement('p');if(x.n){p.className='nota';p.textContent=x.n}else if(x.q){p.className='preg';p.innerHTML='<i></i><span></span>';p.lastChild.textContent=x.q;p.dataset.b=i;p.onclick=()=>p.classList.toggle('hecha');frases.push(p)}else{p.textContent=x.x;p.dataset.b=i;frases.push(p)}rollo.appendChild(p)})});
+const TOTAL=20*60;let paso=0,corre=null,auto=null,idx=0;
+const fmt=s=>(s<0?'-':'')+String(Math.floor(Math.abs(s)/60)).padStart(2,'0')+':'+String(Math.abs(s)%60).padStart(2,'0');
+function cual(){const m=rollo.getBoundingClientRect(),y=m.top+m.height/2+28;let k=0;frases.forEach((p,i)=>{if(p.getBoundingClientRect().top<=y)k=i});return k}
+function pinta(){
+  idx=cual();frases.forEach((p,i)=>{p.classList.toggle('ahora',i===idx);p.classList.toggle('ya',i<idx)});
+  const b=B[+frases[idx].dataset.b],resto=TOTAL-paso,r=$('reloj');
+  r.textContent=fmt(resto);r.classList.toggle('aviso',resto<=300&&resto>120);r.classList.toggle('rojo',resto<=120);
+  $('bloque').textContent=b.t;
+  $('bt').style.width=Math.min(100,paso/TOTAL*100)+'%';$('bx').style.width=((idx+1)/frases.length*100)+'%';
+  const rt=$('ritmo');
+  if(!paso){rt.textContent='Este bloque: '+b.ini+' a '+b.fin;rt.className=''}
+  else if(paso>seg(b.fin)){rt.textContent='Vas tarde: este bloque cerraba en '+b.fin;rt.className='tarde'}
+  else if(paso<seg(b.ini)){rt.textContent='Vas adelantado · puedes explicar más';rt.className='bien'}
+  else{rt.textContent='Vas bien · este bloque cierra en '+b.fin;rt.className='bien'}
+}
+function reloj(){if(corre){clearInterval(corre);corre=null}else corre=setInterval(()=>{paso++;pinta()},1000)}
+let meta=null,metaT=0;function ir(d){const base=(meta!==null&&Date.now()-metaT<900)?meta:idx;const n=Math.max(0,Math.min(frases.length-1,base+d)),p=frases[n];meta=n;metaT=Date.now();rollo.scrollTo({top:p.offsetTop-(rollo.clientHeight/2+24),behavior:'smooth'})}
+function autoBaja(){const b=$('auto');if(auto){clearInterval(auto);auto=null;b.classList.remove('on')}else{b.classList.add('on');auto=setInterval(()=>{rollo.scrollTop+=1},55)}}
+const CLAVE=(window.parent!==window)?'tpTamEmb':'tpTam';let tam=+localStorage[CLAVE]||((window.parent!==window)?24:34);function letra(d){tam=Math.max(16,Math.min(90,tam+d));rollo.style.setProperty('--tam',tam+'px');localStorage[CLAVE]=tam;pinta()}
+const EMB=window.parent!==window;
+function teclas(ev){const k=ev.key;
+  if(EMB&&['ArrowDown','ArrowRight','PageDown','ArrowUp','ArrowLeft','PageUp'].includes(k)){ev.preventDefault();parent.postMessage({tp:'nav',d:['ArrowDown','ArrowRight','PageDown'].includes(k)?1:-1},'*');return}
+  if(k===' '||ev.code==='Space'){ev.preventDefault();reloj()}else if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'){ev.preventDefault();ir(1)}
+  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'){ev.preventDefault();ir(-1)}else if(k==='a'||k==='A')autoBaja();else if(k==='+'||k==='=')letra(4);else if(k==='-')letra(-4)}
+function conecta(){$('reloj').onclick=reloj;$('auto').onclick=autoBaja;$('mas').onclick=()=>letra(4);$('menos').onclick=()=>letra(-4);
+  $('cero').onclick=()=>{paso=0;if(corre){clearInterval(corre);corre=null}rollo.scrollTop=0;pinta()};$('flota').onclick=flotar;rollo.onscroll=pinta}
+async function flotar(){
+  if(!('documentPictureInPicture' in window)){$('flota').textContent='No disponible';return}
+  if(doc!==document){doc.defaultView.close();return}
+  const w=await documentPictureInPicture.requestWindow({width:520,height:420});
+  document.querySelectorAll('style').forEach(s=>w.document.head.appendChild(s.cloneNode(true)));
+  const y=rollo.scrollTop;w.document.body.appendChild(app);doc=w.document;rollo.scrollTop=y;
+  w.addEventListener('keydown',teclas);w.addEventListener('resize',pinta);$('flota').textContent='Volver';
+  w.addEventListener('pagehide',()=>{const y2=rollo.scrollTop;document.body.appendChild(app);doc=document;rollo.scrollTop=y2;$('flota').textContent='Flotar';pinta()});
+  pinta();
+}
+
+if(EMB){document.body.classList.add('emb');
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w=>w.length>3);
+  const bolsas=frases.map(p=>new Set(norm(p.textContent)));
+  addEventListener('message',ev=>{const m=ev.data||{};
+    if(m.tp==='reloj')reloj();
+    if(m.tp==='frase'&&frases[m.i]){meta=null;idx=m.i;ir(0)}
+    if(m.tp==='ir'){const w=norm(m.texto);let mejor=-1,pts=1;bolsas.forEach((b,i)=>{let c=0;w.forEach(x=>{if(b.has(x))c++});if(c>pts){pts=c;mejor=i}});
+      if(mejor>=0){meta=null;idx=mejor;ir(0)}}});
+}
+addEventListener('keydown',teclas);addEventListener('resize',pinta);conecta();letra(0);rollo.scrollTop=0;pinta();
+</script></body></html>
