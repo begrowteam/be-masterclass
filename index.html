@@ -108,6 +108,7 @@ body.vivo #texto,body.vivo #ayuda{display:none}body.vivo .capa{inset:54px 4vw 40
 #ast{min-height:130px;resize:vertical;background:#0d0d0d;color:#fff;border:1px solid #ffffff2a;border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.4}
 #asf{display:flex;flex-wrap:wrap;gap:8px}#asf div{position:relative}#asf img{width:74px;height:74px;object-fit:cover;border-radius:10px;display:block}#asf i{position:absolute;right:-6px;top:-6px;background:#ff2a2a;color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-style:normal;font-size:13px;cursor:pointer}
 #as .ab{display:flex;gap:8px;flex-wrap:wrap}#as .ab button{font:inherit;font-weight:800;font-size:14px;border-radius:99px;padding:10px 16px;cursor:pointer;border:1px solid #ffffff33;background:#262626;color:#fff}
+#as .aq{font-size:13px;font-weight:800;color:#fff}#asc{display:flex;flex-wrap:wrap;gap:6px}#asc button{font:inherit;font-size:13px;font-weight:700;color:#ddd;background:#222;border:1px solid #ffffff2a;border-radius:99px;padding:6px 11px;cursor:pointer}#asc button.on{background:#EA5228;color:#111;border-color:#EA5228}#as .ar{font-size:12px;color:#a9a39a}#ase{color:#ffb4a8}
 #asmic.on{background:#ff2a2a;border-color:#ff2a2a}#asenv{background:#D1FE17!important;color:#111!important;border-color:#D1FE17!important;margin-left:auto}
 #ase{font-size:14px;font-weight:700;min-height:18px}#asl{font-size:13px;color:#a9a39a;display:grid;gap:6px}#asl div{background:#1f1f1f;border-radius:10px;padding:8px 10px}#asl b{color:#fff}
 #preg{position:fixed;left:50%;top:64px;transform:translate(-50%,-140%);z-index:20;background:#ff2a2a;color:#fff;border-radius:18px;padding:12px 24px;display:flex;gap:14px;align-items:center;font-size:clamp(14px,1.35vw,20px);line-height:1.25;font-weight:700;max-width:min(760px,80vw);transition:transform .5s cubic-bezier(.2,1.3,.4,1),opacity .3s;box-shadow:0 14px 40px #000a;opacity:0;pointer-events:none}
@@ -124,7 +125,9 @@ body.vivo #texto,body.vivo #ayuda{display:none}body.vivo .capa{inset:54px 4vw 40
 <button id="bas" title="Agente: pide un cambio en esta parte, escrito, hablado o con fotos"><span></span><b>Agente</b><em>Pedir un cambio</em></button>
 <div id="as"><div class="ah"><b>Asistente de cambios</b><i id="asx" title="Cerrar">×</i></div>
 <div class="am">Cambio para: <b id="asq"></b><br><span id="asd"></span></div>
-<textarea id="ast" placeholder="Di o escribe qué quieres cambiar aquí. Ejemplo: «en esta parte quiero mostrar mi pantalla de ChatGPT»"></textarea>
+<div class="aq">1 · ¿Qué quieres cambiar de esta diapositiva?</div><div id="asc"><button>El texto del guion</button><button>Un ícono o tarjeta</button><button>Una imagen o captura</button><button>El orden</button><button>Quitar algo</button><button>Un dato o cifra</button></div>
+<div class="aq">2 · Explícalo (escrito o hablado)</div><textarea id="ast" maxlength="1500" placeholder="Ejemplo: «en esta parte cambia el ícono por el de mi tienda y pon esta captura»"></textarea>
+<div class="ar">Este agente solo recibe cambios de las diapositivas de la masterclass.</div>
 <div id="asf"></div>
 <div class="ab"><button id="asmic">Hablar</button><button id="asfoto">Adjuntar fotos</button><input type="file" id="asin" accept="image/*" multiple hidden><button id="asenv">Enviar a Deibys</button></div>
 <div id="ase"></div><div id="asl"></div></div>
@@ -267,19 +270,28 @@ async function asAchica(file){const im=await createImageBitmap(file),m=1600,e=Ma
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return {blob,url:URL.createObjectURL(blob)}}
 document.getElementById('asfoto').onclick=()=>document.getElementById('asin').click();
 document.getElementById('asin').onchange=async ev=>{for(const f of [...ev.target.files].slice(0,8-asFotos.length)){try{asFotos.push(await asAchica(f))}catch(e){ase.textContent='No pude leer una de las fotos.'}}ev.target.value='';asPinta()};
+let asTipo='';document.querySelectorAll('#asc button').forEach(b=>b.onclick=()=>{asTipo=b.textContent;document.querySelectorAll('#asc button').forEach(x=>x.classList.toggle('on',x===b))});
+/* filtro: solo se aceptan pedidos sobre la presentación */
+const AS_TEMA=['diapositiva','slide','pantalla','presentacion','guion','frase','texto','titulo','palabra','icono','tarjeta','mapa','ruta','brazo','imagen','foto','captura','video','reel','color','letra','orden','parte','seccion','bloque','paso','dato','cifra','precio','numero','nombre','logo','qr','link','pregunta','cierre','intro','inicio','final','tiempo','minuto','cronometro','teleprompter','ejemplo','herramienta'];
+const AS_ACCION=['cambi','quit','agreg','pon','coloc','muev','mover','sub','baj','correg','corrij','reemplaz','elimin','borr','añad','anad','mostr','muestr','ajust','acort','alarg','escrib','dice','diga','decir','falta','sobra','actualiz','inclu','resalt','quiero','quisiera','necesito','deberia'];
+function asEsDeLaPresentacion(t){const n=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const w=n.split(/[^a-z0-9ñ]+/).filter(Boolean);
+  const tema=w.some(x=>AS_TEMA.some(k=>x.startsWith(k))),accion=w.some(x=>AS_ACCION.some(k=>x.startsWith(k)));return w.length>=4&&tema&&accion}
 function asLista(){let l=[];try{l=JSON.parse(localStorage.asEnviadas||'[]')}catch(e){}document.getElementById('asl').innerHTML=l.slice(-5).reverse().map(x=>`<div><b>${x.ok?'Enviada':'Guardada aquí (sin enviar)'}</b> · ${x.hora} · ${x.fotos} foto(s)<br>${x.texto.replace(/</g,'&lt;').slice(0,140)}</div>`).join('')}
 async function asEnviar(){
-  if(asVoz)asHablar();const texto=ast.value.trim();if(!texto&&!asFotos.length){ase.textContent='Escribe, habla o adjunta algo primero.';return}
+  if(asVoz)asHablar();const texto=ast.value.trim();
+  if(!asTipo){ase.textContent='Primero elige qué quieres cambiar (paso 1).';return}
+  if(!texto){ase.textContent='Explica el cambio, escrito o hablado (paso 2).';return}
+  if(!asEsDeLaPresentacion(texto)){ase.textContent='Eso no parece un cambio de la presentación. Aquí solo se piden cambios de las diapositivas: di qué diapositiva o qué parte, y qué quieres cambiar, quitar o agregar.';return}
   const d=asDonde(),cfg=window.PETICIONES,b=document.getElementById('asenv');b.disabled=true;ase.textContent='Enviando…';let ok=false,rutas=[];
   try{
     if(cfg&&cfg.url){const cab={apikey:cfg.key,Authorization:'Bearer '+cfg.key},id=Date.now()+'-'+Math.random().toString(36).slice(2,8);
       for(let k=0;k<asFotos.length;k++){const ruta=P+'/'+id+'-'+(k+1)+'.jpg';const r=await fetch(cfg.url+'/storage/v1/object/'+cfg.bucket+'/'+ruta,{method:'POST',headers:{...cab,'content-type':'image/jpeg'},body:asFotos[k].blob});if(!r.ok)throw new Error('foto');rutas.push(ruta)}
-      const r=await fetch(cfg.url+'/rest/v1/'+cfg.tabla,{method:'POST',headers:{...cab,'content-type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({quien:P,frase:d.frase+1,pantalla:d.mapa,frase_texto:d.texto,peticion:texto,fotos:rutas})});
+      const r=await fetch(cfg.url+'/rest/v1/'+cfg.tabla,{method:'POST',headers:{...cab,'content-type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({quien:P,frase:d.frase+1,pantalla:d.mapa,frase_texto:d.texto,peticion:'['+asTipo+'] '+texto,fotos:rutas})});
       if(!r.ok)throw new Error('envio');ok=true}
   }catch(e){ok=false}
   let l=[];try{l=JSON.parse(localStorage.asEnviadas||'[]')}catch(e){}l.push({ok,hora:new Date().toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'}),texto,fotos:asFotos.length});localStorage.asEnviadas=JSON.stringify(l.slice(-20));
   b.disabled=false;
-  if(ok){ase.textContent='Enviada. Deibys la revisa y ajusta la presentación.';ast.value='';asFotos=[];asPinta()}
+  if(ok){asTipo='';document.querySelectorAll('#asc button').forEach(x=>x.classList.remove('on'));ase.textContent='Enviada. Deibys la revisa y ajusta la presentación.';ast.value='';asFotos=[];asPinta()}
   else ase.textContent=(cfg&&cfg.url)?'No se pudo enviar. Revisa tu internet e intenta otra vez.':'Todavía no está conectado el envío: tu texto quedó guardado en este computador.';
   asLista();
 }
