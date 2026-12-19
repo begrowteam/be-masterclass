@@ -126,6 +126,8 @@ body.vivo #texto,body.vivo #ayuda{display:none}body.vivo .capa{inset:54px 4vw 40
 </style>
 <script>const E=(new URLSearchParams(location.search).get("e")||"keynote").replace(/[^a-z]/g,"");document.documentElement.dataset.e=E;document.write('<link rel="stylesheet" href="tema-'+E+'.css?v=3">')</script>
 <style>
+.eti{font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75;margin-right:7px;white-space:nowrap}.eti.sep{margin-left:12px;padding-left:14px;border-left:1.5px solid currentColor}.corte{display:none}
+@media (min-width:761px) and (max-width:1500px){#quien,#quien+*{}#arriba .marca .nomq{display:none}#arriba{padding:0 12px}#bvz,#btp,#bpr,#bcr{font-size:11px!important;padding:6px 9px!important;margin-right:4px!important}#reloj{font-size:17px!important;padding:4px 10px!important}#tres{margin-left:8px}.eti{font-size:9px;margin-right:5px}.eti.sep{margin-left:8px;padding-left:9px}#tres a{padding:4px 8px!important}}
 /* ---------- celular ---------- */
 @media (max-width:760px){
 #arriba{height:auto;min-height:88px;flex-wrap:wrap;gap:6px;padding:9px 8px 7px;justify-content:center;background:var(--ink,#111)}
@@ -153,14 +155,14 @@ body.vivo #texto,body.vivo #ayuda{display:none}body.vivo .capa{inset:54px 4vw 40
 #as{left:8px;right:8px;width:auto;bottom:62px;height:min(72vh,540px)}
 #tp{left:3vw!important;right:auto!important;width:94vw!important;top:96px!important;height:38vh!important;resize:none}
 #arriba .marca{white-space:normal;overflow:visible}#tres{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:6px 0 0}#tres a{margin:0}
-#escena{padding-top:126px}.capa{inset:126px 4vw 150px}body.vivo .capa{inset:126px 4vw 20px}#rej{top:126px!important}#preg,#oido{top:124px!important}#tp{top:124px!important}
+#escena{padding-top:152px}.capa{inset:152px 4vw 150px}body.vivo .capa{inset:152px 4vw 20px}#rej{top:152px!important}#preg,#oido{top:150px!important}#tp{top:150px!important}#tres{align-items:center}.corte{display:block;flex-basis:100%;height:0}.eti.sep{margin-left:0;padding-left:0;border:0}
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><filter id="tosco" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".9 .06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg><div id="fondo"><div class="foco"></div><div class="foco b"></div><canvas id="polvo"></canvas><div class="grano"></div><div class="vin"></div></div><div id="barrido"></div>
 <div id="barra"></div>
-<div id="arriba"><div class="marca"><b>BE</b> · Masterclass · <span id="quien"></span> <span id="tres"><a href="?p=camilo">Camilo</a><a href="?p=deibys">Deibys</a><a href="?p=david">David</a></span></div><div><button id="bvz" title="Tecla V · la presentación avanza con lo que vas diciendo">Seguir mi voz</button><button id="btp" title="Tecla P · para ensayar">Teleprompter</button><button id="bpr" title="Ventana aparte: no sale cuando compartes solo la pestaña">Privado (en vivo)</button><button id="bcr" title="Tecla T · inicia o pausa los 20 minutos · doble clic: volver a 20:00">Iniciar cronómetro</button><span id="cuenta"></span> &nbsp; <span id="reloj" title="Clic para iniciar / pausar">20:00</span></div></div>
+<div id="arriba"><div class="marca"><b>BE</b> · Masterclass<span class="nomq"> · <span id="quien"></span></span> <span id="tres"><a href="?p=camilo">Camilo</a><a href="?p=deibys">Deibys</a><a href="?p=david">David</a></span></div><div><button id="bvz" title="Tecla V · la presentación avanza con lo que vas diciendo">Seguir mi voz</button><button id="btp" title="Tecla P · para ensayar">Teleprompter</button><button id="bpr" title="Ventana aparte: no sale cuando compartes solo la pestaña">Privado (en vivo)</button><button id="bcr" title="Tecla T · inicia o pausa los 20 minutos · doble clic: volver a 20:00">Iniciar cronómetro</button><span id="cuenta"></span> &nbsp; <span id="reloj" title="Clic para iniciar / pausar">20:00</span></div></div>
 <div id="escena"></div>
 <div id="texto"></div>
 <div id="ayuda">Desliza o usa → ← · V = seguir mi voz · P = teleprompter · S = subtítulos · T = cronómetro · F = pantalla completa · <a href="creditos.html" target="_blank" style="color:inherit">Créditos de fotos</a></div>
@@ -188,7 +190,7 @@ const eq0=(g,w)=>g===w||(w.length>5&&g.startsWith(w.slice(0,5)));
    if(!ok)continue;const f=i+0.03+0.62*(ult+1)/GP[i].length-0.02;if(f>=minF)return {i,f}}return null};
  MAPAS.forEach(m=>{const r=busca(m.ini,cur,0);if(!r){console.error('MAPA sin frase:',m.ini);m.ini=cur}else{m.ini=r.i;cur=r.i}curF=m.ini;
    m.nodos.forEach(n=>{const r=busca(n.q,cur,curF);if(!r){console.error('NODO sin frase:',n.q);n.f=curF}else{n.f=r.f;cur=r.i;curF=r.f}})});}
-document.getElementById('quien').textContent=QUIEN.nombre;document.title=QUIEN.corto+' · Masterclass 22-dic';document.querySelectorAll('#tres a').forEach(a=>a.classList.toggle('yo',a.getAttribute('href')==='?p='+P));{const t=document.getElementById('tres');if(E!=='keynote')t.querySelectorAll('a').forEach(a=>a.href=a.getAttribute('href')+'&e='+E);['keynote','rejilla','trazo'].forEach(o=>{const a=document.createElement('a');a.href='?p='+P+(o==='keynote'?'':'&e='+o);a.textContent=o;a.title='Ver con el estilo '+o;if(o===E)a.className='yo';a.dataset.est=1;t.appendChild(a)})}
+document.getElementById('quien').textContent=QUIEN.nombre;document.title=QUIEN.corto+' · Masterclass 22-dic';document.querySelectorAll('#tres a').forEach(a=>a.classList.toggle('yo',a.getAttribute('href')==='?p='+P));{const t=document.getElementById('tres');if(E!=='keynote')t.querySelectorAll('a').forEach(a=>a.href=a.getAttribute('href')+'&e='+E);t.insertAdjacentHTML('afterbegin','<i class="eti">Ponentes</i>');t.insertAdjacentHTML('beforeend','<b class="corte"></b><i class="eti sep">Estilos</i>');['keynote','rejilla','trazo'].forEach(o=>{const a=document.createElement('a');a.href='?p='+P+(o==='keynote'?'':'&e='+o);a.textContent=o;a.title='Ver con el estilo '+o;if(o===E)a.className='yo';a.dataset.est=1;t.appendChild(a)})}
 const escena=document.getElementById('escena'),texto=document.getElementById('texto');
 const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONOS[n]||''}</svg>`;
 const PASOS=GUION.map(t=>({t:t.replace(/^PASO \d+ · /,'')}));
