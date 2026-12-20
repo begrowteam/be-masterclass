@@ -1,6 +1,7 @@
 /* Agente de cambios: texto, dictado por voz y adjuntos (imágenes, PDF, Word, texto). Nada se aplica aquí:
    el pedido va al buzón y lo atiende agente_masterclass.py, que solo toca la parte de quien pide. */
 const AS=(()=>{
+{const k=location.hash.match(/[#&]k=([^&]+)/);if(k){localStorage.lamCod=decodeURIComponent(k[1]);history.replaceState(null,'',location.pathname+location.search+'#1.0')}}
 const IC={clip:'<svg viewBox="0 0 24 24"><path d="M21 12.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8L13.5 4.4a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"/></svg>',doc:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>'};
 document.body.insertAdjacentHTML('beforeend',`<div id="as"><div class="ah"><img src="img/be.svg" alt="">Pedir un cambio<button id="asx" title="Cerrar">×</button></div><div id="asm"></div><div id="asf"></div><div class="ae"><button id="asad" title="Adjuntar imagen o documento">${IC.clip}</button><textarea id="ast" rows="1" placeholder="Escriba, hable o adjunte…"></textarea><button id="asmi" title="Hablar">${ico('mic')}</button><button id="asen" title="Enviar">${ico('send')}</button></div><div class="nota">Imágenes, PDF, Word o texto · máximo 3, de 4 MB</div><input id="asin" type="file" multiple hidden accept="image/*,.pdf,.doc,.docx,.rtf,.txt,.md,.csv"></div>`);
 const as=$('#as'),m=$('#asm'),ta=$('#ast'),K='lamChat_'+P,esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -41,7 +42,7 @@ async function envia(){if(ocu)return;calla();const t=ta.value.trim();if(!t&&!ad.
  bu('yo',esc(t)+ad.map(a=>a.tipo==='jpg'?ficha(a):`<span class="ar">${esc(a.nombre)}</span>`).join(''));localStorage[K]=JSON.stringify([...lee(),{q:'yo',t}].slice(-30));
  if(!window.PETICIONES){di('ag','Todavía no estoy conectado, así que este pedido no se envió. Deibys me activa pronto.');return}
  pend={p_id:crypto.randomUUID(),p_quien:P,p_lamina:I+1,p_titulo:tit(),p_peticion:t.slice(0,3000),p_archivos:ad};ta.value='';alto();ad=[];pinta();
- if(!localStorage.lamCod){pideCod=true;di('ag','Escriba su código de acceso. Se lo pasa Deibys, y es solo la primera vez.',false);return}
+ if(!localStorage.lamCod){pideCod=true;di('ag','Abra la página desde el enlace que le pasó Deibys y vuelva a enviar su pedido.',false);return}
  return manda()}
 async function manda(){const q=pend;if(!q)return;ocu=true;as.classList.add('ocu');const c=bu('ag ca','<i></i><span>Enviando…</span>'),d=t=>c.lastChild.textContent=t,fin=()=>{ocu=false;as.classList.remove('ocu');c.remove()};
  try{const r=await rpc('peticion_crear',{...q,p_codigo:localStorage.lamCod});
