@@ -1,2 +1,2 @@
-// Se llena cuando Deibys apruebe dónde llegan las peticiones (Supabase). Vacío = el asistente guarda solo en el computador.
-window.PETICIONES=null;
+// Buzón del agente (proyecto Supabase "masterclass"). Esta llave es pública; las tablas están cerradas.
+window.PETICIONES={"url":"https://cnoxwwgqtouetrywcuug.supabase.co","key":"sb_publishable_SzXkOhADCVB0NvUlib2-rQ_fpmTA6am"};
