@@ -111,7 +111,7 @@ function ve(i,s,quieto){i=Math.max(0,Math.min(L.length-1,i));s=s<0?pasos[i]:Math
   if(de){const c=el.querySelector('.cab'),k=innerWidth/1920,a=c.getBoundingClientRect();c.animate([{transform:`translate(${(de.x-a.x)/ (a.width/c.offsetWidth)}px,${(de.y-a.y)/(a.width/c.offsetWidth)}px) scale(${de.width/a.width},${de.height/a.height})`},{transform:'none'}],{duration:750,easing:'cubic-bezier(.16,1,.3,1)'})}};
   I=i;if(barre){const b=$('#bar');b.classList.remove('va');void b.offsetWidth;b.classList.add('va');setTimeout(()=>{if(I===i)entra()},470)}else entra();rejilla(i)}
  else{aplica(els[i],s);rejilla(i)}
- const h=pasos.slice(0,i).reduce((a,n)=>a+n+1,0)+s+1;$('#prog').style.width=h/TOT*100+'%';history.replaceState(null,'','#'+(i+1)+'.'+s);links();avisa();if(L[i+1]?.t==='peli')PELI.trae(L[i+1].vid)}
+ const h=pasos.slice(0,i).reduce((a,n)=>a+n+1,0)+s+1;$('#prog').style.width=h/TOT*100+'%';history.replaceState(null,'','#'+(i+1)+'.'+s);links();avisa();if(!porVoz)vp=ini(I,S);if(L[i+1]?.t==='peli')PELI.trae(L[i+1].vid)}
 const sig=()=>S<pasos[I]?ve(I,S+1):I<L.length-1&&ve(I+1,0),atr=()=>S>0?ve(I,S-1):I>0&&ve(I-1,-1);
 /* teleprompter sincronizado */
 const ch=new BroadcastChannel('lam-'+P);const nota=(i,s)=>(L[i].n||[])[s]||'';
@@ -130,12 +130,19 @@ addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){navigato
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();sig()}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();atr()}else if(k==='Home')ve(0,0,1);else if(k==='End')ve(L.length-1,0,1);else if(k==='g'||k==='G')grilla();else if(k==='p'||k==='P')tele();else if(k==='v'||k==='V')voz();else if(k==='f'||k==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else if(k==='Escape')$('#gri').classList.remove('ve')});
 addEventListener('touchstart',()=>{$('#ctl').classList.add('ve');clearTimeout(oc);if(!CEL())oc=setTimeout(()=>$('#ctl').classList.remove('ve'),3500)},{passive:true});
 let ru=0;addEventListener('wheel',e=>{const t=Date.now();if(Math.abs(e.deltaY)<14||e.target.closest?.('#gri,#as')){return}if(t-ru>420){e.deltaY>0?sig():atr()}ru=t},{passive:true});
-/* voz: avanza al terminar de leer el texto del paso, o al empezar el siguiente */
-const nor=s=>s.replace(/<i>.*?<\/i>|<[^>]+>/g,' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w=>w.length>2);
-const hay=(oi,ws,m)=>{if(!ws.length)return false;let c=0,j=0;for(const w of ws){const k=oi.indexOf(w,j);if(k>=0){c++;j=k+1}}return c>=Math.max(Math.min(2,ws.length),Math.ceil(ws.length*m))};
-function oye(txt){const oi=nor(txt).slice(-14),fin=nor(nota(I,S)).slice(-4);let ni=I,ns=S+1;if(ns>pasos[I]){ni=I+1;ns=0}if(ni>=L.length)return false;const ini=nor(nota(ni,ns)).slice(0,5);if(hay(oi.slice(-7),fin,.75)||hay(oi.slice(-8),ini,.8)){sig();return true}return false}
-let rec=null;function voz(){if(rec){const q=rec;rec=null;q.stop();$('#bv').classList.remove('on');return}const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert(MOV?'Para la voz abre este link en Safari.':'La voz solo funciona en Chrome.');return}
- rec=new R();rec.lang='es-CO';rec.continuous=true;rec.interimResults=true;let desde=0,ult=0;rec.onresult=e=>{let t='';for(let i=Math.max(0,e.results.length-3);i<e.results.length;i++)t+=' '+e.results[i][0].transcript;const todas=t.trim().split(/\s+/);if(todas.length<desde)desde=0;if(Date.now()-ult<700)return;if(oye(todas.slice(desde).join(' '))){desde=todas.length;ult=Date.now()}};rec.onend=()=>{desde=0;if(rec)try{rec.start()}catch{}};rec.onerror=e=>{if(e.error==='not-allowed'){rec=null;$('#bv').classList.remove('on')}};rec.start();$('#bv').classList.add('on')}
+/* voz: sigue la lectura palabra por palabra (voz.js) y cambia el paso cuando empieza a leer el siguiente */
+const VW=VOZ.palabras(L);let vp=0,porVoz=false;const ini=(i,s)=>{const k=VW.findIndex(w=>w.i>i||(w.i===i&&w.s>=s));return k<0?VW.length:k};
+const estado=(t,on)=>{ch.postMessage({q:'est',t,on});const b=$('#bv');if(b){b.textContent=on?'Escuchando':'Mi voz';b.classList.toggle('on',!!on)}};
+function oye(H){const j=VOZ.busca(VW,vp,H);if(j<0)return;vp=j+1;const w=VW[j];if(w.i!==I||w.s!==S){porVoz=true;ve(w.i,w.s);porVoz=false}ch.postMessage({q:'pal',i:w.i,s:w.s,k:w.k})}
+let rec=null;function voz(){if(rec){const q=rec;rec=null;try{q.stop()}catch{}estado('',false);return}const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){estado(MOV?'Este navegador no tiene voz: abre el link en Safari.':'Este navegador no tiene voz: abre el link en Chrome.',false);tele1();return}
+ vp=ini(I,S);rec=new R();rec.lang='es-CO';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;const yo=rec;
+ rec.onresult=e=>{if(rec!==yo)return;const r=e.results,a=r[r.length-1][0].transcript,b=r.length>1?r[r.length-2][0].transcript:'';const H=VOZ.norm(b+' '+a).slice(-8);ch.postMessage({q:'oi',t:VOZ.norm(a).slice(-7).join(' ')});oye(H)};
+ rec.onstart=()=>estado('Escuchando',true);
+ rec.onend=()=>{if(rec===yo)setTimeout(()=>{if(rec===yo)try{yo.start()}catch{}},120)};
+ rec.onerror=e=>{if(rec!==yo)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){rec=null;estado('Permite el micrófono para esta página y vuelve a tocar Mi voz.',false)}else if(e.error==='network')estado('Sin internet: la voz necesita conexión.',true);else if(e.error==='audio-capture'){rec=null;estado('No encuentro el micrófono.',false)}};
+ try{rec.start()}catch{rec=null;estado('No pude encender el micrófono. Toca Mi voz otra vez.',false)}tele1()}
+const tele1=()=>{const t=$('#tele');if(!t.classList.contains('ve'))tele()};
 /* universo: se pintan 2 mosaicos una sola vez; después no hay cálculo por cuadro */
 if(N==='1')[['.uni.a',640,46,1.5],['.uni.b',900,30,2.8]].forEach(([q,t,n,r],k)=>{const c=document.createElement('canvas');c.width=c.height=t;const g=c.getContext('2d');let z=k*77+9;const R=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){const x=8+R()*(t-16),y=8+R()*(t-16),d=.5+R()*r;g.globalAlpha=.25+R()*.7;g.fillStyle=R()<.42?'#ff9a6b':'#fff';if(d>2){g.shadowColor='#EA5228';g.shadowBlur=9}else g.shadowBlur=0;g.beginPath();g.arc(x,y,d,0,7);g.fill()}$(q).style.backgroundImage=`url(${c.toDataURL()})`;c.width=0});
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('quieto',document.hidden));
