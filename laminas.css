@@ -197,3 +197,6 @@ body.cel{background:#0c0c0d}
 .cel #tele{border-radius:0;box-shadow:none;resize:none;border-top:1px solid #222}.cel #tele .asa{display:none}.cel #tele iframe{height:100%}
 .cel #ctl{transform:translate(-50%,0)!important;bottom:8px;padding:5px 6px;max-width:calc(100vw - 12px);overflow-x:auto}
 .cel #ctl a,.cel #ctl small,.cel #bp,.cel #ba,.cel #bt{display:none}.cel #ctl button{padding:10px 16px;font-size:14px}
+#bv.on{background:#d92d20!important;color:#fff!important;border-color:#d92d20!important}
+#bv.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:1px;animation:bvp 1s infinite}
+@keyframes bvp{50%{opacity:.25;transform:scale(.7)}}
