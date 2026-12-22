@@ -152,4 +152,4 @@
 .me.v .mdm>*{animation:dmm .5s cubic-bezier(.16,1,.3,1) both}.me.v .mdm>:nth-child(3){animation-delay:.8s}.me.v .mdm>:nth-child(4),.me.v .mdm>:nth-child(5){animation-delay:1.6s}@keyframes dmm{from{opacity:0;transform:translateY(26px)}}
 /*DAVID-FIN*/
 
-/*DUELO-FOTOS*/.cap{position:absolute;top:330px;height:600px;width:760px;object-fit:contain;object-position:top;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}.cap.ca{left:90px}.cap.cb{right:90px}
+/*DUELO-FOTOS*/.cap{position:absolute;top:330px;height:600px;width:760px;object-fit:contain;object-position:top;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}.cap.ca{left:90px;right:auto}.cap.cb{left:1070px;right:auto}
