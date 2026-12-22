@@ -138,9 +138,10 @@ const ch=new BroadcastChannel('lam-'+P+'-'+CANAL);const nota=(i,s)=>(L[i].n||[])
 const avisa=()=>ch.postMessage({q:'va',i:I,s:S});ch.onmessage=e=>{const m=e.data;if(m.q==='hola')avisa();if(m.q==='sig')sig();if(m.q==='atr')atr();if(m.q==='ir')ve(m.i,m.s);if(m.q==='voz')voz()};
 /* control */
 const lnk=p=>`laminas.html?p=${p}`+(p===P?location.hash:'');
-function links(){const c=$('#ctl');if(!c.dataset.ok){c.dataset.ok=1;c.innerHTML='<small>PONENTE</small>'+Object.keys(DATOS).map(p=>`<a data-p="${p}" data-e="${E}" class="${p===P?'on':''}">${DATOS[p].nombre.split(' ')[0]}</a>`).join('')+'<small></small><button id="bt">Teleprompter</button><button id="bp">Privado</button><button id="bv">Mi voz</button><button id="bg">Grilla</button><button id="ba">Pedir cambio</button>';
-  $('#bt').onclick=tele;$('#bp').onclick=()=>open('laminas-tele.html?p='+P,'tele'+P,'width=560,height=620');$('#bv').onclick=voz;$('#bg').onclick=grilla;$('#ba').onclick=()=>AS.abre()}
+function links(){const c=$('#ctl');if(!c.dataset.ok){c.dataset.ok=1;c.innerHTML='<small>PONENTE</small>'+Object.keys(DATOS).map(p=>`<a data-p="${p}" data-e="${E}" class="${p===P?'on':''}">${DATOS[p].nombre.split(' ')[0]}</a>`).join('')+'<small></small><button id="bt">Teleprompter</button><button id="bp">Al monitor</button><button id="bv">Mi voz</button><button id="bg">Grilla</button><button id="ba">Pedir cambio</button>';
+  $('#bt').onclick=tele;$('#bp').onclick=monitor;$('#bv').onclick=voz;$('#bg').onclick=grilla;$('#ba').onclick=()=>AS.abre()}
  c.querySelectorAll('a').forEach(a=>a.href=lnk(a.dataset.p,a.dataset.e,a.dataset.m??N))}
+let POP=null;function monitor(){if(POP&&!POP.closed){POP.focus();return}POP=open('laminas-tele.html?p='+P+'&c='+CANAL,'tele'+P,'width=1000,height=760');const t=$('#tele');t.classList.remove('ve');$('#bt').classList.remove('on');$('#bp').classList.add('on');const w=setInterval(()=>{if(!POP||POP.closed){clearInterval(w);$('#bp').classList.remove('on')}},1000)}
 function tele(){const t=$('#tele');if(!t.querySelector('iframe'))t.insertAdjacentHTML('beforeend',`<iframe src="laminas-tele.html?p=${P}&mini=1&c=${CANAL}"></iframe>`);t.classList.toggle('ve');$('#bt').classList.toggle('on',t.classList.contains('ve'))}
 function grilla(){const g=$('#gri');g.innerHTML=L.map((x,i)=>`<button class="${i===I?'on':''}" data-k="${i}"><b>${i+1}</b>${D.titulos?.[i]||[].concat(x.f||x.h||x.tit?.[0]||x.b?.join?.(' ')||x.pill||x.items).join(' ').replace(/[*<>]|br/g,' ')}</button>`).join('');g.classList.toggle('ve')}
 $('#gri').onclick=e=>{const b=e.target.closest('button');$('#gri').classList.remove('ve');if(b)ve(+b.dataset.k,0,1)};
@@ -176,7 +177,7 @@ function voz(){if(quiere){quiere=false;const q=rec;rec=null;try{q&&q.abort()}cat
  /* vigilante: si el micrófono se queda pegado sin avisar, lo reinicia solo */
  clearInterval(perro);perro=setInterval(()=>{if(!quiere)return;if(!rec)return arranca();if(Date.now()-ult>25000){const q=rec;rec=null;try{q.abort()}catch{}arranca()}},5000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&quiere&&!rec)arranca()});
-const tele1=()=>{const t=$('#tele');if(!t.classList.contains('ve'))tele()};
+const tele1=()=>{if(POP&&!POP.closed)return;const t=$('#tele');if(!t.classList.contains('ve'))tele()};
 /* universo: se pintan 2 mosaicos una sola vez; después no hay cálculo por cuadro */
 if(N==='1')[['.uni.a',640,46,1.5],['.uni.b',900,30,2.8]].forEach(([q,t,n,r],k)=>{const c=document.createElement('canvas');c.width=c.height=t;const g=c.getContext('2d');let z=k*77+9;const R=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){const x=8+R()*(t-16),y=8+R()*(t-16),d=.5+R()*r;g.globalAlpha=.25+R()*.7;g.fillStyle=R()<.42?'#ff9a6b':'#fff';if(d>2){g.shadowColor='#EA5228';g.shadowBlur=9}else g.shadowBlur=0;g.beginPath();g.arc(x,y,d,0,7);g.fill()}$(q).style.backgroundImage=`url(${c.toDataURL()})`;c.width=0});
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('quieto',document.hidden));
