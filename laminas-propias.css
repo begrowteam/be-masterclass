@@ -151,3 +151,5 @@
 .mdm{position:absolute;inset:0;background:#0d0d10;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:0 90px;font-size:33px}.mdm small{font-size:25px;color:var(--su)}.mdm .s2{margin-top:26px}.mdm>div{width:max-content;max-width:760px;padding:20px 32px;border-radius:32px;line-height:1.3}.co1{background:#26262c;font-size:40px}.co2,.co3{background:linear-gradient(160deg,#ff7a50,#EA5228 60%);color:#fff;align-self:flex-end}.co3 u{display:block;text-decoration:none;background:#fff;color:#111;border-radius:18px;text-align:center;font-weight:700;padding:14px;margin-top:16px}
 .me.v .mdm>*{animation:dmm .5s cubic-bezier(.16,1,.3,1) both}.me.v .mdm>:nth-child(3){animation-delay:.8s}.me.v .mdm>:nth-child(4),.me.v .mdm>:nth-child(5){animation-delay:1.6s}@keyframes dmm{from{opacity:0;transform:translateY(26px)}}
 /*DAVID-FIN*/
+
+/*DUELO-FOTOS*/.cap{position:absolute;top:330px;height:600px;width:760px;object-fit:contain;object-position:top;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}.cap.ca{left:90px}.cap.cb{right:90px}
