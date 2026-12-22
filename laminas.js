@@ -160,8 +160,8 @@ const VW=VOZ.palabras(L);let vp=0,porVoz=false;const ini=(i,s)=>{const k=VW.find
 const estado=(t,on)=>{ch.postMessage({q:'est',t,on});const b=$('#bv');if(b){b.textContent=on?'Escuchando':'Mi voz';b.classList.toggle('on',!!on)}};
 const EV={vp:0};function oye(H){if(EV.vp!==vp){EV.vp=vp;EV.cand=null;EV.perdido=0}const j=VOZ.sigue(EV,VW,H);vp=EV.vp;if(j<0)return;const w=VW[j];if(w.i!==I||w.s!==S){porVoz=true;ve(w.i,w.s);porVoz=false}ch.postMessage({q:'pal',i:w.i,s:w.s,k:w.k})}
 let rec=null,quiere=false,ult=0,fallos=0,perro=0;
-function arranca(){if(!quiere)return;const R=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new R();rec=r;r.lang='es-CO';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;ult=Date.now();
- r.onresult=e=>{if(rec!==r)return;ult=Date.now();fallos=0;abortos=0;const x=e.results,a=x[x.length-1][0].transcript,b=x.length>1?x[x.length-2][0].transcript:'';const H=VOZ.norm(b+' '+a).slice(-8);ch.postMessage({q:'oi',t:VOZ.norm(a).slice(-7).join(' ')});oye(H)};
+function arranca(){if(!quiere)return;const R=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new R();rec=r;r.t0=Date.now();r.lang='es-CO';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;ult=Date.now();
+ r.onresult=e=>{if(rec!==r)return;ult=Date.now();fallos=0;abortos=0;const x=e.results,a=x[x.length-1][0].transcript,b=x.length>1?x[x.length-2][0].transcript:'';const H=VOZ.norm(b+' '+a).slice(-8);ch.postMessage({q:'oi',t:VOZ.norm(a).slice(-7).join(' ')});oye(H);if(x[x.length-1].isFinal&&Date.now()-r.t0>40000){rec=null;try{r.abort()}catch{}setTimeout(arranca,60)}};
  r.onstart=()=>{if(rec!==r)return;ult=Date.now();estado('Escuchando',true)};
  r.onend=()=>{if(rec!==r)return;rec=null;if(quiere)setTimeout(arranca,fallos>2?1500:150)};
  r.onerror=e=>{if(rec!==r)return;ult=Date.now();const k=e.error;
@@ -172,12 +172,13 @@ function arranca(){if(!quiere)return;const R=window.SpeechRecognition||window.we
  try{r.start()}catch{rec=null;fallos++;setTimeout(arranca,800)}}
 /* una sola voz en todo Chrome: si otra pestaña enciende la voz, esta la apaga (si no, se quitan el micrófono entre ellas) */
 const UNA=new BroadcastChannel('lam-una-voz');UNA.onmessage=e=>{if(e.data!==CANAL&&quiere){voz();estado('La voz quedó activa en otra pestaña. Toca Mi voz para usarla aquí.',false)}};
-let abortos=0;
+let abortos=0,WL=null;function despierta(){try{if(navigator.wakeLock&&!WL)navigator.wakeLock.request('screen').then(l=>{WL=l;l.addEventListener('release',()=>{WL=null})}).catch(()=>{})}catch{}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&quiere){despierta();if(!rec)arranca();else ult=Date.now()-7000}});
 function voz(){if(quiere){quiere=false;const q=rec;rec=null;try{q&&q.abort()}catch{}clearInterval(perro);estado('',false);return}
  if(!(window.SpeechRecognition||window.webkitSpeechRecognition)){estado(MOV?'Este navegador no tiene voz: abre el link en Safari.':'Este navegador no tiene voz: abre el link en Chrome.',false);tele1();return}
  quiere=true;fallos=0;abortos=0;vp=ini(I,S);UNA.postMessage(CANAL);arranca();tele1();
  /* vigilante: si el micrófono se queda pegado sin avisar, lo reinicia solo */
- clearInterval(perro);perro=setInterval(()=>{if(!quiere)return;if(!rec)return arranca();if(Date.now()-ult>25000){const q=rec;rec=null;try{q.abort()}catch{}arranca()}},5000)}
+ clearInterval(perro);perro=setInterval(()=>{if(!quiere)return;if(!rec)return arranca();if(Date.now()-ult>8000){const q=rec;rec=null;try{q.abort()}catch{}arranca()}},2000);despierta()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&quiere&&!rec)arranca()});
 const tele1=()=>{if(POP&&!POP.closed)return;const t=$('#tele');if(!t.classList.contains('ve'))tele()};
 /* universo: se pintan 2 mosaicos una sola vez; después no hay cálculo por cuadro */
