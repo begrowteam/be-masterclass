@@ -83,6 +83,25 @@ va(v,x,s){const i=L.indexOf(x),nuevo=this.v!==v||!v.getAttribute('src'),ant=this
  if(nuevo)this.trae(x.vid).then(src=>{if(this.v!==v)return;v.onloadeddata=()=>{v.onloadeddata=null;this.f&&(v.currentTime=(this.s===s?t:this.f[0])+.01);v.play().catch(()=>{})};v.src=src});else if(v.readyState>0)pon();
  const p=L[i+1];if(p?.t==='peli')this.trae(p.vid);this.ronda()},
 ronda(){if(this.on)return;this.on=1;const f=()=>{const v=this.v;if(!v||!v.closest('.on')){this.on=0;this.v=null;return}if(v.currentTime>=this.f[1]-.05||v.ended){v.currentTime=this.f[0]+.01;if(v.paused)v.play().catch(()=>{})}requestAnimationFrame(f)};requestAnimationFrame(f)}};
+/*DAVID-INI*/
+/* ===== DAVID · 3 láminas nuevas: telefonos, plena, pantalla =====
+   Va dentro de laminas.js DESPUÉS de "const PASO={...}" y ANTES de "const pasos=[]". Solo suma; no toca nada existente. */
+const TELF=s=>`<div class="iph"><video data-src="${s}" muted playsinline loop></video></div>`;
+const MED=m=>m.vid?`<video data-src="${m.vid}" muted playsinline loop></video>`
+ :m.img?`<img src="${m.img}" alt="">`
+ :m.num?`<div class="mnum"><div class="num">${m.num}</div><h3>${m.t}</h3><p>${m.p}</p></div>`
+ :m.dm?`<div class="mdm"><small>${m.dm[0]}</small><div class="co1"><b>${m.dm[1]}</b></div><div class="co2">${m.dm[2]}</div><small class="s2">${m.dm[3]}</small><div class="co3">${m.dm[4]}<u>${m.dm[5]}</u></div></div>`:'';
+Object.assign(H,{
+/* reels reales en teléfonos: paso 0 = todos juntos, cada paso trae uno al frente; con "fin" vuelven a juntarse */
+telefonos:x=>{const n=x.items.length;return[n+(x.fin?1:0),`<div class="r tx" data-s="0" data-h="1"><h1>${T(x.h)}</h1><p>${x.s||''}</p></div>`+x.items.map((t,i)=>`<div class="r tx" data-s="${i+1}" ${x.fin||i<n-1?`data-h="${i+2}"`:''}><small>${i+1} / ${n}</small><h1>${t[0]}</h1><p>${t[1]}</p></div>`).join('')+(x.fin?`<div class="r tx" data-s="${n+1}"><h1>${T(x.fin[0])}</h1><p>${x.fin[1]}</p></div>`:'')+x.items.map(t=>`<div class="tf">${TELF(t[2])}</div>`).join('')]},
+/* video a pantalla completa con un mensaje que llega en el paso 1 */
+plena:x=>[x.msg?1:0,`<video class="vp" data-src="${x.vid}" muted playsinline loop></video><div class="som"></div><div class="t">${x.pill?r(0,'',`<span class="pill">${x.pill}</span>`,'',.2):''}<h1>${x.h.map((l,i)=>r(0,'sube',T(l),'',.35+i*.15,'span')).join('')}</h1>${r(0,'sub',x.s,'',.7)}</div>${x.msg?r(1,'msg sube',`<div class="mi">${ico('send')}</div><div><small>${x.msg[0]}</small><p>${x.msg[1]}</p></div>`):''}`],
+/* ventana de la oficina: a la izquierda la lista, a la derecha la captura de cada paso */
+pantalla:x=>[x.items.length,`<div class="arr"><h2>${T(x.h)}</h2></div><div class="lis">${x.items.map((t,i)=>`<div class="li" data-s="${i+1}" data-a="${i+1}"><i>${ico(t[0])}</i><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join('')}</div><div class="vent wd"><div class="tb"><i></i><i></i><i></i><span>${x.tit}</span></div><div class="med">${x.items.map((t,i)=>`<div class="me" data-s="${i?i+1:0}" ${i<x.items.length-1?`data-h="${i+2}"`:''}>${MED(t[3])}${t[4]?`<span class="pill">${t[4]}</span>`:''}</div>`).join('')}</div></div>`]
+});
+PASO.telefonos=(el,s,x)=>{const n=x.items.length,junto=s<1||s>n,e=[0,1,.92,.78,.62,.45][n]||.42,d=n>4?210:n>3?288:365;
+ el.querySelectorAll('.tf').forEach((t,i)=>{const k=junto?i-(n-1)/2:i-(s-1),z=junto?e:k?.66:1;t.style.transform=`translateX(${k*(junto?d:330)}px) scale(${z})`;t.style.opacity=junto||!k?1:Math.abs(k)<2?.4:0;t.style.zIndex=junto?2:4-Math.abs(k)})};
+/*DAVID-FIN*/
 const pasos=[];$('#lams').innerHTML=L.map((x,i)=>{const[n,h]=H[x.t](x);pasos.push(n);return`<section class="lam ${x.t==='comandos'?'pasos':x.t}" data-i="${i}">${x.v?`<div class="v3 ${x.v[1]}"><video data-src="${VID(x.v[0])}" muted playsinline></video></div>`:''}${h}</section>`}).join('');
 const els=[...document.querySelectorAll('.lam')],TOT=pasos.reduce((a,n)=>a+n+1,0);let I=-1,S=0,tid=[];
 const RJ={portada:[6,57.8,8,91],soy:[39.6,94,12,88],pieza:[5.6,47.5,8,93],foco:[5.6,49,9,92],firma:[5.6,61.5,28,94],app:[5.6,43.5,8,93],qr:[5.6,49.5,8,92],memoria:[5.6,48,8,94],cifra:[5.6,41.5,7,95],cierre:[5.6,94.5,36,84]};
