@@ -80,7 +80,7 @@ peli(el,s,x){if(el===els[I])PELI.va(el.querySelector('video'),x,s)}};
 const PELI={mem:{},v:null,trae(k){return this.mem[k]??=fetch(VID(k)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>VID(k))},
 va(v,x,s){const i=L.indexOf(x),nuevo=this.v!==v||!v.getAttribute('src'),ant=this.s;if(!nuevo&&ant===s)return;this.v=v;this.s=s;const u=s===x.tit.length-1,fin=s*6+(u&&x.cola?8:6),vuelve=fin-(u&&x.cola||2);this.f=[vuelve,fin];
  const t=nuevo?(s&&this.atras?vuelve:s*6):s===ant+1?s*6:vuelve,pon=()=>{if(this.v!==v)return;v.currentTime=t+.01;v.play().catch(()=>{})};
- if(nuevo)Promise.race([this.trae(x.vid),new Promise(r=>setTimeout(()=>r(VID(x.vid)),600))]).then(src=>{if(this.v!==v)return;v.onloadeddata=()=>{v.onloadeddata=null;this.f&&(v.currentTime=(this.s===s?t:this.f[0])+.01);v.play().catch(()=>{})};v.src=src});else if(v.readyState>0)pon();
+ if(nuevo)Promise.race([this.trae(x.vid),new Promise(r=>setTimeout(()=>r(VID(x.vid)+'?vivo=1'),600))]).then(src=>{if(this.v!==v)return;v.onloadeddata=()=>{v.onloadeddata=null;this.f&&(v.currentTime=(this.s===s?t:this.f[0])+.01);v.play().catch(()=>{})};v.src=src});else if(v.readyState>0)pon();
  const p=L[i+1];if(p?.t==='peli')this.trae(p.vid);this.ronda()},
 ronda(){if(this.on)return;this.on=1;const f=()=>{const v=this.v;if(!v||!v.closest('.on')){this.on=0;this.v=null;return}if(v.currentTime>=this.f[1]-.05||v.ended){v.currentTime=this.f[0]+.01;if(v.paused)v.play().catch(()=>{})}requestAnimationFrame(f)};requestAnimationFrame(f)}};
 addEventListener('load',()=>setTimeout(()=>{const ps=L.filter(x=>x.t==='peli');const k=Math.max(0,ps.findIndex(x=>L.indexOf(x)>=I));[...ps.slice(k),...ps.slice(0,k)].reduce((p,x)=>p.then(()=>PELI.trae(x.vid)).catch(()=>{}),Promise.resolve())},800));
