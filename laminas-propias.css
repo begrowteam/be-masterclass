@@ -170,3 +170,7 @@
 .dz .mono{font-family:'JetBrains Mono',Menlo,monospace;font-size:15px;line-height:1.65;padding:20px 26px}.dz .dp{color:#fff;font-weight:700;margin-bottom:12px}.dz .dp b{color:#EA5228}.dz .cur{display:inline-block;width:9px;height:17px;background:#EA5228;vertical-align:-2px;margin-left:3px;text-decoration:none;animation:dcur 1s steps(1) infinite}@keyframes dcur{50%{opacity:0}}
 .dz .dl{opacity:0;transform:translateY(6px)}.dz .dl.v{transition:opacity .35s var(--t),transform .35s var(--t);opacity:1;transform:none}.dz .dl b{color:#EA5228;font-weight:400}.dz .dl{color:#9a978f}.dz .dl em{color:#e8e6e1;font-style:normal}.dz .dl.ok{color:#7fd18b;margin:10px 0}.dz .dl strong{color:#fff}
 .dz table{border-collapse:collapse;font-size:14px;margin-top:6px;color:#e8e6e1}.dz td{padding:1px 16px 1px 0}.dz td.o{color:#EA5228;font-weight:700}
+
+/* DUELO-ICONOS */
+.duelo .a h2{font-size:calc(84px*var(--k));line-height:1.05}.duelo .ics{display:flex;gap:14px;margin-top:22px;align-items:center}.duelo .ics img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.duelo .lado small{display:inline-block;vertical-align:middle}.duelo .ics{display:inline-flex;vertical-align:middle;margin:6px 0 0 22px;gap:10px}.duelo .ics img{width:46px;height:46px}
