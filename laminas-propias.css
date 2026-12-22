@@ -177,3 +177,6 @@
 
 /* DUELO-LOOP */
 .duelo video.lp{position:absolute;left:410px;top:300px;width:1100px;height:619px}.duelo .lpt{position:absolute;left:0;right:0;top:950px;text-align:center;font-size:46px;font-weight:700;color:#F6F2EA}.duelo .lpt b{color:#EA5228}
+
+/* CAPTURAS-REALES */
+.peli .cap3{left:300px;top:230px;width:1320px;margin:0;z-index:3;opacity:0;transform:translateY(40px) scale(.96)}.peli .cap3.v{animation:capin .7s cubic-bezier(.2,.8,.2,1) 4.2s forwards}.peli .cap3 img{display:block;width:100%;border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.12)}.peli .cap3 figcaption{position:absolute;left:24px;top:-58px;background:#EA5228;color:#fff;font:700 30px/1 Inter,sans-serif;padding:12px 20px;border-radius:999px;display:flex;align-items:center;gap:10px}.peli .cap3 figcaption i{width:12px;height:12px;border-radius:50%;background:#fff;animation:dbl 1.2s infinite}@keyframes capin{to{opacity:1;transform:none}}
