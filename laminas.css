@@ -200,3 +200,6 @@ body.cel{background:#0c0c0d}
 #bv.on{background:#d92d20!important;color:#fff!important;border-color:#d92d20!important}
 #bv.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:1px;animation:bvp 1s infinite}
 @keyframes bvp{50%{opacity:.25;transform:scale(.7)}}
+
+/* SOLO-MONITOR: en computador solo queda Al monitor; el teleprompter va en su ventana. Teleprompter (botón) fuera en todos */
+body:not(.cel) #tele{display:none!important}body:not(.cel) #ctl a,body:not(.cel) #ctl small,body:not(.cel) #bv,body:not(.cel) #bg,body:not(.cel) #ba{display:none!important}#bt{display:none!important}
