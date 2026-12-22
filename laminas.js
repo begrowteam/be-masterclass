@@ -136,14 +136,23 @@ let ru=0;addEventListener('wheel',e=>{const t=Date.now();if(Math.abs(e.deltaY)<1
 const VW=VOZ.palabras(L);let vp=0,porVoz=false;const ini=(i,s)=>{const k=VW.findIndex(w=>w.i>i||(w.i===i&&w.s>=s));return k<0?VW.length:k};
 const estado=(t,on)=>{ch.postMessage({q:'est',t,on});const b=$('#bv');if(b){b.textContent=on?'Escuchando':'Mi voz';b.classList.toggle('on',!!on)}};
 function oye(H){const j=VOZ.busca(VW,vp,H);if(j<0)return;vp=j+1;const w=VW[j];if(w.i!==I||w.s!==S){porVoz=true;ve(w.i,w.s);porVoz=false}ch.postMessage({q:'pal',i:w.i,s:w.s,k:w.k})}
-let rec=null;function voz(){if(rec){const q=rec;rec=null;try{q.stop()}catch{}estado('',false);return}const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){estado(MOV?'Este navegador no tiene voz: abre el link en Safari.':'Este navegador no tiene voz: abre el link en Chrome.',false);tele1();return}
- vp=ini(I,S);rec=new R();rec.lang='es-CO';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;const yo=rec;
- rec.onresult=e=>{if(rec!==yo)return;const r=e.results,a=r[r.length-1][0].transcript,b=r.length>1?r[r.length-2][0].transcript:'';const H=VOZ.norm(b+' '+a).slice(-8);ch.postMessage({q:'oi',t:VOZ.norm(a).slice(-7).join(' ')});oye(H)};
- rec.onstart=()=>estado('Escuchando',true);
- rec.onend=()=>{if(rec===yo)setTimeout(()=>{if(rec===yo)try{yo.start()}catch{}},120)};
- rec.onerror=e=>{if(rec!==yo)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){rec=null;estado('Permite el micrófono para esta página y vuelve a tocar Mi voz.',false)}else if(e.error==='network')estado('Sin internet: la voz necesita conexión.',true);else if(e.error==='audio-capture'){rec=null;estado('No encuentro el micrófono.',false)}};
- try{rec.start()}catch{rec=null;estado('No pude encender el micrófono. Toca Mi voz otra vez.',false)}tele1()}
+let rec=null,quiere=false,ult=0,fallos=0,perro=0;
+function arranca(){if(!quiere)return;const R=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new R();rec=r;r.lang='es-CO';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;ult=Date.now();
+ r.onresult=e=>{if(rec!==r)return;ult=Date.now();fallos=0;const x=e.results,a=x[x.length-1][0].transcript,b=x.length>1?x[x.length-2][0].transcript:'';const H=VOZ.norm(b+' '+a).slice(-8);ch.postMessage({q:'oi',t:VOZ.norm(a).slice(-7).join(' ')});oye(H)};
+ r.onstart=()=>{if(rec!==r)return;ult=Date.now();estado('Escuchando',true)};
+ r.onend=()=>{if(rec!==r)return;rec=null;if(quiere)setTimeout(arranca,fallos>2?1500:150)};
+ r.onerror=e=>{if(rec!==r)return;ult=Date.now();const k=e.error;
+  if(k==='audio-capture'){fallos++;estado('No encuentro el micrófono. Reintentando…',true)}
+  else if(k==='not-allowed'||k==='service-not-allowed'){fallos++;if(fallos>3){quiere=false;estado('Permite el micrófono para esta página y toca Mi voz otra vez.',false)}}
+  else if(k==='network'){fallos++;estado('Internet lento: reintentando la voz…',true)}
+  else if(k!=='no-speech'&&k!=='aborted')fallos++};
+ try{r.start()}catch{rec=null;fallos++;setTimeout(arranca,800)}}
+function voz(){if(quiere){quiere=false;const q=rec;rec=null;try{q&&q.abort()}catch{}clearInterval(perro);estado('',false);return}
+ if(!(window.SpeechRecognition||window.webkitSpeechRecognition)){estado(MOV?'Este navegador no tiene voz: abre el link en Safari.':'Este navegador no tiene voz: abre el link en Chrome.',false);tele1();return}
+ quiere=true;fallos=0;vp=ini(I,S);arranca();tele1();
+ /* vigilante: si el micrófono se queda pegado sin avisar, lo reinicia solo */
+ clearInterval(perro);perro=setInterval(()=>{if(!quiere)return;if(!rec)return arranca();if(Date.now()-ult>25000){const q=rec;rec=null;try{q.abort()}catch{}arranca()}},5000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&quiere&&!rec)arranca()});
 const tele1=()=>{const t=$('#tele');if(!t.classList.contains('ve'))tele()};
 /* universo: se pintan 2 mosaicos una sola vez; después no hay cálculo por cuadro */
 if(N==='1')[['.uni.a',640,46,1.5],['.uni.b',900,30,2.8]].forEach(([q,t,n,r],k)=>{const c=document.createElement('canvas');c.width=c.height=t;const g=c.getContext('2d');let z=k*77+9;const R=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){const x=8+R()*(t-16),y=8+R()*(t-16),d=.5+R()*r;g.globalAlpha=.25+R()*.7;g.fillStyle=R()<.42?'#ff9a6b':'#fff';if(d>2){g.shadowColor='#EA5228';g.shadowBlur=9}else g.shadowBlur=0;g.beginPath();g.arc(x,y,d,0,7);g.fill()}$(q).style.backgroundImage=`url(${c.toDataURL()})`;c.width=0});

@@ -20,7 +20,10 @@ function puntaje(W,j,H,ext=4){const a=Math.max(0,j-H.length-ext),G=W.slice(a,j+1
  const ult=G[m-1];let ok=0;for(let x=Math.max(0,n-2);x<n;x++)if(igual(H[x],ult))ok=1;return ok?D[n][m]:0}
 function busca(W,p,H){if(!H.length||!W.length)return -1;H=H.slice(-8);let mejor=-1,mp=0;const lo=Math.max(0,p-6),hi=Math.min(W.length-1,p+30);
  const ya=W[Math.max(0,p-1)];for(let j=lo;j<=hi;j++){const cruza=W[j].i!==ya.i||W[j].s!==ya.s,sc=puntaje(W,j,H),lejos=j-p,cerca=cruza&&lejos<=3,necesita=j<p-1?3.2:lejos>14?3:lejos>6||cruza?(cerca?2:2.3):1.6;if(sc<necesita||puntaje(W,j,H.slice(-4),-1)<(cruza?(cerca?1.7:2):1.3))continue;
-  const v=sc-Math.abs(lejos)*.02;if(v>mp){mp=v;mejor=j}}return mejor}
+  const v=sc-Math.abs(lejos)*.02;if(v>mp){mp=v;mejor=j}}
+ if(mejor<0&&H.length>=5){/* rescate: se saltó o cambió un pedazo; busca en todo el guion una frase clara */
+  for(let j=0;j<W.length;j++){if(j>=lo&&j<=hi)continue;const sc=puntaje(W,j,H,2);if(sc<4.2||puntaje(W,j,H.slice(-4),-1)<2.6)continue;const v=sc-Math.abs(j-p)*.0015-(j<p?.6:0);if(v>mp){mp=v;mejor=j}}}
+ return mejor}
 const VOZ={norm,trozos,palabras,busca,igual};
 if(typeof module!=='undefined')module.exports=VOZ;else window.VOZ=VOZ;
 })();
