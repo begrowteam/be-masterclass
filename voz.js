@@ -20,10 +20,17 @@ function puntaje(W,j,H,ext=4){const a=Math.max(0,j-H.length-ext),G=W.slice(a,j+1
  const ult=G[m-1];let ok=0;for(let x=Math.max(0,n-2);x<n;x++)if(igual(H[x],ult))ok=1;return ok?D[n][m]:0}
 function busca(W,p,H){if(!H.length||!W.length)return -1;H=H.slice(-8);let mejor=-1,mp=0;const lo=Math.max(0,p-6),hi=Math.min(W.length-1,p+30);
  const ya=W[Math.max(0,p-1)];for(let j=lo;j<=hi;j++){const cruza=W[j].i!==ya.i||W[j].s!==ya.s,sc=puntaje(W,j,H),lejos=j-p,cerca=cruza&&lejos<=3,necesita=j<p-1?3.2:lejos>14?3:lejos>6||cruza?(cerca?2:2.3):1.6;if(sc<necesita||puntaje(W,j,H.slice(-4),-1)<(cruza?(cerca?1.7:2):1.3))continue;
-  const v=sc-Math.abs(lejos)*.02;if(v>mp){mp=v;mejor=j}}
- if(mejor<0&&H.length>=5){/* rescate: se saltó o cambió un pedazo; busca en todo el guion una frase clara */
-  const ua=H[H.length-1],ub=H[H.length-2];for(let j=0;j<W.length;j++){if(j>=lo&&j<=hi)continue;const u=W[j].w;if(u.length<4||!(igual(ua,u)||igual(ub,u)))continue;const sc=puntaje(W,j,H,2);if(sc<4.2||puntaje(W,j,H.slice(-4),-1)<2.6)continue;const v=sc-Math.abs(j-p)*.0015-(j<p?.6:0);if(v>mp){mp=v;mejor=j}}}
- return mejor}
-const VOZ={norm,trozos,palabras,busca,igual};
+  const v=sc-Math.abs(lejos)*.02;if(v>mp){mp=v;mejor=j}}return mejor}
+/* rescate: solo cerca (hasta 160 palabras adelante o atrás) y con una frase clara y única */
+function rescate(W,p,H){H=H.slice(-8);if(H.length<5)return -1;const ua=H[H.length-1],ub=H[H.length-2],lo=Math.max(0,p-160),hi=Math.min(W.length-1,p+160);let mejor=-1,mp=0,seg=0;
+ for(let j=lo;j<=hi;j++){if(j>=p-6&&j<=p+30)continue;const u=W[j].w;if(u.length<4||!(igual(ua,u)||igual(ub,u)))continue;const sc=puntaje(W,j,H,2);if(sc<4.2||puntaje(W,j,H.slice(-4),-1)<2.6)continue;const v=sc-Math.abs(j-p)*.004-(j<p?.3:0);if(v>mp){seg=Math.max(seg,mp);mp=v;mejor=j}else seg=Math.max(seg,v)}
+ return seg>mp*.9?-1:mejor}
+/* vigilantes: el estado E={vp} lleva la posición. Un salto grande solo se acepta cuando la persona sigue leyendo lo que viene después. */
+function sigue(E,W,H){let j=busca(W,E.vp,H);
+ if(j<0){E.perdido=(E.perdido||0)+1;if(E.perdido<6)return -1;j=rescate(W,E.vp,H);if(j<0)return -1}
+ const d=j-E.vp;
+ if(d>10||d<-4){if(E.cand!=null&&j>E.cand&&j<=E.cand+16){E.cand=null}else{if(E.cand==null||j<E.cand||j>E.cand+16)E.cand=j;return -1}}else E.cand=null;
+ E.perdido=0;E.vp=j+1;return j}
+const VOZ={norm,trozos,palabras,busca,rescate,sigue,igual};
 if(typeof module!=='undefined')module.exports=VOZ;else window.VOZ=VOZ;
 })();
