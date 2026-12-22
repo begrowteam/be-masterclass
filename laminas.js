@@ -139,18 +139,21 @@ const estado=(t,on)=>{ch.postMessage({q:'est',t,on});const b=$('#bv');if(b){b.te
 const EV={vp:0};function oye(H){if(EV.vp!==vp){EV.vp=vp;EV.cand=null;EV.perdido=0}const j=VOZ.sigue(EV,VW,H);vp=EV.vp;if(j<0)return;const w=VW[j];if(w.i!==I||w.s!==S){porVoz=true;ve(w.i,w.s);porVoz=false}ch.postMessage({q:'pal',i:w.i,s:w.s,k:w.k})}
 let rec=null,quiere=false,ult=0,fallos=0,perro=0;
 function arranca(){if(!quiere)return;const R=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new R();rec=r;r.lang='es-CO';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;ult=Date.now();
- r.onresult=e=>{if(rec!==r)return;ult=Date.now();fallos=0;const x=e.results,a=x[x.length-1][0].transcript,b=x.length>1?x[x.length-2][0].transcript:'';const H=VOZ.norm(b+' '+a).slice(-8);ch.postMessage({q:'oi',t:VOZ.norm(a).slice(-7).join(' ')});oye(H)};
+ r.onresult=e=>{if(rec!==r)return;ult=Date.now();fallos=0;abortos=0;const x=e.results,a=x[x.length-1][0].transcript,b=x.length>1?x[x.length-2][0].transcript:'';const H=VOZ.norm(b+' '+a).slice(-8);ch.postMessage({q:'oi',t:VOZ.norm(a).slice(-7).join(' ')});oye(H)};
  r.onstart=()=>{if(rec!==r)return;ult=Date.now();estado('Escuchando',true)};
  r.onend=()=>{if(rec!==r)return;rec=null;if(quiere)setTimeout(arranca,fallos>2?1500:150)};
  r.onerror=e=>{if(rec!==r)return;ult=Date.now();const k=e.error;
   if(k==='audio-capture'){fallos++;estado('No encuentro el micrófono. Reintentando…',true)}
   else if(k==='not-allowed'||k==='service-not-allowed'){fallos++;if(fallos>3){quiere=false;estado('Permite el micrófono para esta página y toca Mi voz otra vez.',false)}}
   else if(k==='network'){fallos++;estado('Internet lento: reintentando la voz…',true)}
-  else if(k!=='no-speech'&&k!=='aborted')fallos++};
+  else if(k==='aborted'){if(++abortos>3){fallos=3;estado('Otra pestaña o programa está usando la voz. Ciérrelo y toque Mi voz.',true)}}else if(k!=='no-speech')fallos++};
  try{r.start()}catch{rec=null;fallos++;setTimeout(arranca,800)}}
+/* una sola voz en todo Chrome: si otra pestaña enciende la voz, esta la apaga (si no, se quitan el micrófono entre ellas) */
+const UNA=new BroadcastChannel('lam-una-voz');UNA.onmessage=e=>{if(e.data!==CANAL&&quiere){voz();estado('La voz quedó activa en otra pestaña. Toca Mi voz para usarla aquí.',false)}};
+let abortos=0;
 function voz(){if(quiere){quiere=false;const q=rec;rec=null;try{q&&q.abort()}catch{}clearInterval(perro);estado('',false);return}
  if(!(window.SpeechRecognition||window.webkitSpeechRecognition)){estado(MOV?'Este navegador no tiene voz: abre el link en Safari.':'Este navegador no tiene voz: abre el link en Chrome.',false);tele1();return}
- quiere=true;fallos=0;vp=ini(I,S);arranca();tele1();
+ quiere=true;fallos=0;abortos=0;vp=ini(I,S);UNA.postMessage(CANAL);arranca();tele1();
  /* vigilante: si el micrófono se queda pegado sin avisar, lo reinicia solo */
  clearInterval(perro);perro=setInterval(()=>{if(!quiere)return;if(!rec)return arranca();if(Date.now()-ult>25000){const q=rec;rec=null;try{q.abort()}catch{}arranca()}},5000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&quiere&&!rec)arranca()});
