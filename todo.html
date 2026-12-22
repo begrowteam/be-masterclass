@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Todo lo de la masterclass · BeGrow</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Instale Claude Code, conozca BeHub y descargue los regalos de Camilo, Deibys y David.">
+<meta property="og:title" content="Todo lo de la masterclass · BeGrow">
+<meta property="og:description" content="Instale Claude Code, conozca BeHub y descargue los regalos de Camilo, Deibys y David.">
+<meta property="og:image" content="https://begrowteam.github.io/be-masterclass/portada-todo.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/be.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Lora:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--o:#EA5228;--t:#111113;--g:#6d6a66;--l:#ebe7e1;--p:#f6f4f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--t);font-family:'Inter Tight',-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+em{font-family:Lora,serif;font-style:italic;font-weight:600;color:var(--o)}
+a{color:inherit}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--o);width:0;z-index:20}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--l)}
+.hd{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.hd img{width:34px;height:34px;border-radius:8px}
+.hd b{font-size:15px}.hd span{font-size:13px;color:var(--g);margin-left:auto}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-size:13px;font-weight:600;padding:7px 14px;border-radius:30px;border:1px solid var(--l);color:var(--g);transition:.3s}
+nav a.on{background:var(--t);border-color:var(--t);color:#fff}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:70px 0 40px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.hero h1{font-size:clamp(46px,11vw,120px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin:18px 0 22px}
+.hero h1 span{display:block;overflow:hidden}.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:sube 1s cubic-bezier(.16,1,.3,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.12s}.hero h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes sube{to{transform:none}}
+.hero p{font-size:clamp(18px,2.4vw,22px);color:var(--g);max-width:640px}
+.indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--l);border:1px solid var(--l);border-radius:20px;overflow:hidden;margin:46px 0 10px}
+.indice a{background:#fff;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:background .3s}
+.indice a:hover{background:var(--p)}@media(max-width:640px){.indice a:last-child{grid-column:1/-1}}
+.indice small{font-family:'JetBrains Mono',monospace;color:var(--o);font-size:13px}.indice b{font-size:17px;line-height:1.2}.indice span{font-size:14px;color:var(--g)}
+section{padding:90px 0 40px;border-top:1px solid var(--l);scroll-margin-top:100px}
+.cab{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:start;margin-bottom:38px}
+.num{font-size:clamp(72px,14vw,150px);font-weight:800;line-height:.8;letter-spacing:-.05em;color:var(--o)}
+.cab .kick{color:var(--g);padding-top:6px}
+.cab h2{font-size:clamp(34px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:8px}
+.cab p{font-size:19px;color:var(--g);max-width:600px;margin-top:14px}
+@media(max-width:640px){.cab{grid-template-columns:1fr}}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.paso{border:1px solid var(--l);border-radius:20px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.paso .n{width:34px;height:34px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.paso h3{font-size:20px;line-height:1.2}.paso p{color:var(--g);font-size:15px}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--t);color:#f4efe8;border-radius:12px;padding:11px 12px 11px 14px;font-family:'JetBrains Mono',monospace;font-size:13px;margin-top:auto}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.cmd code::-webkit-scrollbar{display:none}
+.cmd button{flex:none;background:#2c2c31;color:#fff;border:0;border-radius:8px;padding:7px 11px;font:600 12px 'Inter Tight',sans-serif;cursor:pointer}
+.cmd button.ok{background:var(--o)}
+.lbl{font-size:12px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.08em}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--o);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:18px 28px;border-radius:60px;box-shadow:0 14px 40px rgba(234,82,40,.28);transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.neg{background:var(--t);box-shadow:none}
+.dos{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+.foto{border-radius:24px;overflow:hidden;border:1px solid var(--l);box-shadow:0 30px 70px rgba(17,17,19,.12);background:var(--p)}
+.foto img{display:block;width:100%}
+.lista{display:flex;flex-direction:column;gap:2px;margin:22px 0 28px}
+.lista div{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--l)}
+.lista div b{font-size:17px;min-width:120px}.lista div span{color:var(--g)}
+@media(max-width:520px){.lista div{flex-direction:column;gap:2px}}
+.nota{display:flex;gap:12px;background:var(--p);border-radius:16px;padding:16px 18px;color:#45423e;font-size:15px;margin-top:22px}
+.nota svg{color:var(--o);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.chips span{border:1px solid var(--l);border-radius:30px;padding:8px 14px;font-size:14px;font-weight:600}
+.peso{font-size:13px;color:var(--g);margin-top:12px}
+.ancha{border-radius:22px;overflow:hidden;border:1px solid var(--l);margin:6px 0 26px}.ancha img{display:block;width:100%}
+.fin{padding:90px 0 120px;text-align:center;border-top:1px solid var(--l)}
+.fin h2{font-size:clamp(34px,6vw,62px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.fin p{color:var(--g);margin-top:14px}
+.fin img{width:54px;border-radius:12px;margin-bottom:22px}
+.ap{opacity:0;transform:translateY(38px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.ap.v{opacity:1;transform:none}
+.ap.d1{transition-delay:.08s}.ap.d2{transition-delay:.16s}.ap.d3{transition-delay:.24s}.ap.d4{transition-delay:.32s}.ap.d5{transition-delay:.4s}.ap.d6{transition-delay:.48s}
+@media(prefers-reduced-motion:reduce){.ap{opacity:1;transform:none;transition:none}.hero h1 span i{animation:none;transform:none}}
+</style></head><body>
+<div id="bar"></div>
+<header><div class="hd"><img src="img/be.svg" alt="BeGrow"><b>Masterclass BeGrow</b><span>Camilo · Deibys · David</span></div>
+<nav id="nav"><a href="#s1">1 · Claude Code</a><a href="#s2">2 · BeHub</a><a href="#s3">3 · Lo nuevo de BeHub</a><a href="#s4">4 · Pack de Deibys</a><a href="#s5">5 · Regalo de David</a></nav></header>
+
+<main class="w">
+<div class="hero">
+ <p class="kick">22 de diciembre · Todo en un solo lugar</p>
+ <h1><span><i>Todo lo de</i></span><span><i>la <em>masterclass</em>,</i></span><span><i>en orden.</i></span></h1>
+ <p class="ap v">Empiece por el paso 1 y baje con calma. Cada sección le dice qué hacer y le deja el enlace o la descarga lista.</p>
+ <div class="indice ap">
+  <a href="#s1"><small>01</small><b>Instale Claude Code</b><span>Seis pasos y los comandos</span></a>
+  <a href="#s2"><small>02</small><b>BeHub</b><span>El centro de mando de Camilo</span></a>
+  <a href="#s3"><small>03</small><b>Lo nuevo de BeHub</b><span>Para arrancar o crecer</span></a>
+  <a href="#s4"><small>04</small><b>Pack de Deibys</b><span>32 herramientas, gratis</span></a>
+  <a href="#s5"><small>05</small><b>Regalo de David</b><span>Editor de video, 5 estilos</span></a>
+ </div>
+</div>
+
+<!-- 1 · CLAUDE CODE -->
+<section id="s1">
+ <div class="cab ap"><div class="num">01</div><div><p class="kick">Deibys Robles · Primero esto</p><h2>Instale <em>Claude Code</em></h2><p>Seis pasos, en este orden. Lo demás de esta página funciona encima de esto.</p></div></div>
+ <div class="pasos">
+  <div class="paso ap d1"><div class="n">1</div><h3>Cuenta</h3><p>Plan Pro, 20 dólares al mes.</p><a class="btn neg" style="font-size:15px;padding:12px 18px;margin-top:auto;align-self:flex-start" href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a></div>
+  <div class="paso ap d2"><div class="n">2</div><h3>Aplicación</h3><p>Para pensar y armar sus prompts. Se descarga en la misma página.</p></div>
+  <div class="paso ap d3"><div class="n">3</div><h3>Claude Code</h3><p>En la terminal: una línea y Enter.</p>
+   <span class="lbl">Mac</span><div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button>Copiar</button></div>
+   <span class="lbl">Windows</span><div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button>Copiar</button></div>
+   <span class="lbl">Comprobar</span><div class="cmd"><code>claude --version</code><button>Copiar</button></div></div>
+  <div class="paso ap d4"><div class="n">4</div><h3>Carpeta</h3><p>Ahí van precios, productos y clientes. Créela y entre.</p>
+   <div class="cmd"><code>mkdir mi-negocio</code><button>Copiar</button></div><div class="cmd"><code>cd mi-negocio</code><button>Copiar</button></div></div>
+  <div class="paso ap d5"><div class="n">5</div><h3>Memoria</h3><p>Abra Claude y deje que aprenda de su negocio.</p>
+   <div class="cmd"><code>claude</code><button>Copiar</button></div><div class="cmd"><code>/init</code><button>Copiar</button></div></div>
+  <div class="paso ap d6"><div class="n">6</div><h3>Extensión</h3><p>Las manos, en su navegador: abre páginas, da clics y llena campos.</p>
+   <div class="cmd"><code>claude --chrome</code><button>Copiar</button></div></div>
+ </div>
+ <div class="nota ap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>Las órdenes se dan desde la terminal. La extensión es más lenta porque trabaja como una persona: mira la pantalla y da clic uno a uno.</p></div>
+</section>
+
+<!-- 2 · BEHUB -->
+<section id="s2">
+ <div class="cab ap"><div class="num">02</div><div><p class="kick">Camilo Zambrano</p><h2><em>BeHub</em></h2><p>Un centro de mando dentro de tu propio Claude. Nada se envía, se gasta ni se borra sin tu clic.</p></div></div>
+ <div class="dos">
+  <div class="ap d1">
+   <div class="lista">
+    <div><b>1</b><span>Ten la app de Claude en tu computador.</span></div>
+    <div><b>2</b><span>Copia el instalador desde la página de BeHub.</span></div>
+    <div><b>3</b><span>Pégalo en un chat nuevo. La entrevista arma tu Cerebro, tus áreas y el botón Hoy.</span></div>
+    <div><b>4</b><span>Instálalo como app, y listo para usar.</span></div>
+   </div>
+   <a class="btn" href="https://claude.ai/artifact/HTheFUE5jpXX2bF31A3QBi" target="_blank" rel="noopener">Abrir BeHub <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+   <div class="nota"><svg viewBox="0 0 24 24"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><p>¿No tienes Claude Pro? <a href="https://claude.ai/referral/P0TqSlMfZg" target="_blank" rel="noopener"><b>Pruébalo gratis una semana</b></a>. En el gratis el uso se acaba rápido. Se instala en el computador; en el celular solo se ve.</p></div>
+  </div>
+  <div class="foto ap d2"><img src="img/camilo/hoy.jpg" alt="BeHub de Camilo" loading="lazy"></div>
+ </div>
+</section>
+
+<!-- 3 · LO NUEVO DE BEHUB -->
+<section id="s3">
+ <div class="cab ap"><div class="num">03</div><div><p class="kick">Camilo Zambrano · Lo nuevo de BeHub</p><h2>Para arrancar <em>o crecer</em></h2><p>Sirve para el que apenas va a arrancar y para el que ya vende y quiere crecer.</p></div></div>
+ <div class="pasos">
+  <div class="paso ap d1"><div class="n">1</div><h3>100 clientes</h3><p>Le muestras tu producto a 100 clientes simulados y ves quién compra, quién no y por qué.</p></div>
+  <div class="paso ap d2"><div class="n">2</div><h3>La oferta</h3><p>Lo que dicen los que no compran se vuelve una oferta mejor.</p></div>
+  <div class="paso ap d3"><div class="n">3</div><h3>Los números</h3><p>Cuánto te queda por venta y cuándo recuperas la plata.</p></div>
+  <div class="paso ap d4"><div class="n">4</div><h3>La marca</h3><p>El nombre y cómo hablarle a tu cliente.</p></div>
+  <div class="paso ap d5"><div class="n">5</div><h3>El marketing</h3><p>Los ganchos y un calendario de 30 días.</p></div>
+ </div>
+ <div class="nota ap"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><p>¿Lo quieres sobre los datos de tu negocio? Escríbele a Camilo por WhatsApp desde el final de la página de BeHub. En Instagram: <b>@cazamp_</b></p></div>
+</section>
+
+<!-- 4 · PACK DE DEIBYS -->
+<section id="s4">
+ <div class="cab ap"><div class="num">04</div><div><p class="kick">Regalo de Deibys Robles</p><h2>Mi pack, <em>gratis</em></h2><p>32 herramientas listas para que Claude trabaje a su manera. Las instala una vez y Claude ya sabe hacer el trabajo.</p></div></div>
+ <div class="chips ap d1"><span>Ganchos y guiones</span><span>Anuncios</span><span>Ventas y propuestas</span><span>Videos y reels</span><span>Páginas</span><span>Facturas a tabla</span></div>
+ <a class="btn ap d2" href="herramientas-claude.zip" download>Descargar las herramientas <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
+ <p class="peso ap d2">Archivo .zip · 0,7 MB · Mac</p>
+ <div class="lista ap d3">
+  <div><b>1</b><span>Tenga Claude Code instalado (sección 1) y entre con su propia cuenta.</span></div>
+  <div><b>2</b><span>Descargue el archivo y ábralo: se descomprime solo.</span></div>
+  <div><b>3</b><span>Doble clic en INSTALAR.command. Si el Mac no lo deja: clic derecho y luego «Abrir».</span></div>
+  <div><b>4</b><span>Abra Claude Code y escríbale:</span></div>
+ </div>
+ <div class="cmd ap d3" style="max-width:560px"><code>hola, preséntate y dime qué herramientas tienes</code><button>Copiar</button></div>
+ <div class="nota ap"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><p>No se conecta a ninguna otra cuenta. Todo queda en su computador. ¿Usa Windows? Abra Claude Code dentro de la carpeta descomprimida y escríbale: «instala estas herramientas como lo hace INSTALAR.command».</p></div>
+</section>
+
+<!-- 5 · REGALO DE DAVID -->
+<section id="s5">
+ <div class="cab ap"><div class="num">05</div><div><p class="kick">Regalo de David Quiñonez</p><h2>Tu editor de video, <em>gratis</em></h2><p>Una skill para Claude Code con 5 estilos. Le das un video tuyo hablando a cámara: quita los silencios, pone los subtítulos y lo deja listo para subir.</p></div></div>
+ <div class="ancha ap d1"><img src="img/david/regalo-estilos.jpg" alt="El mismo video en 5 estilos" loading="lazy"></div>
+ <div class="chips ap d1"><span>Editorial</span><span>Impacto</span><span>Caja</span><span>Documental</span><span>Noticiero</span></div>
+ <a class="btn ap d2" href="editor-5-estilos.zip" download>Descargar la skill <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
+ <p class="peso ap d2">Archivo .zip · 0,5 MB · Mac y Windows</p>
+ <div class="lista ap d3">
+  <div><b>1</b><span>Ten Claude Code instalado (sección 1), con tu propia cuenta.</span></div>
+  <div><b>2</b><span>Descarga el archivo y descomprímelo.</span></div>
+  <div><b>3</b><span>Doble clic en INSTALAR.command. En Windows es INSTALAR-WINDOWS.bat.</span></div>
+  <div><b>4</b><span>Abre Claude Code, arrastra tu video y escribe:</span></div>
+ </div>
+ <div class="cmd ap d3" style="max-width:560px"><code>edita este video con el estilo impacto</code><button>Copiar</button></div>
+ <div class="nota ap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>Necesita Python 3.9 o más nuevo (gratis, python.org). La primera edición descarga el modelo de voz, unos 500 MB, una sola vez. El video se edita en tu computador.</p></div>
+</section>
+
+<div class="fin ap"><img src="img/be.svg" alt="BeGrow"><h2>Hágalo <em>hoy</em>.</h2><p>Si lo deja para mañana, ya no lo hace.</p></div>
+</main>
+<script>
+document.querySelectorAll('.cmd button').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{b.textContent='Copiado';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1500)})});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.ap:not(.v)').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('#nav a')],bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});links.forEach((a,i)=>{const on=i===k;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}})},{passive:true});
+</script>
+</body></html>
