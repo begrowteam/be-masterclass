@@ -203,3 +203,5 @@ body.cel{background:#0c0c0d}
 
 /* SOLO-MONITOR: en computador solo queda Al monitor; el teleprompter va en su ventana. Teleprompter (botón) fuera en todos */
 body:not(.cel) #tele{display:none!important}body:not(.cel) #ctl small,body:not(.cel) #bv,body:not(.cel) #bg,body:not(.cel) #ba{display:none!important}#bt{display:none!important}
+/* OIR-REUNION */#br.on{background:#FF6A2B;color:#fff}.cel #br{display:none!important}
+@keyframes pide{50%{background:#FF6A2B;color:#fff}}#br.pide:not(.on){animation:pide 1s infinite}
